@@ -89,20 +89,35 @@ button, input, textarea, select {
   margin-bottom: 16px;
 }
 
-/* Pengaturan Tampil / Sembunyi Antar Halaman */
+/* Pengaturan Tampil / Sembunyi Antar Halaman dengan Transisi Halus */
 .page-section {
   display: none;
-  animation: fadeInPage 0.22s ease-out;
+  opacity: 0;
+  transform: translateY(8px);
 }
 
 .page-section.active {
   display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: smoothPageReveal 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes smoothPageReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.996);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes fadeInPage {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -142,26 +157,38 @@ button, input, textarea, select {
   position: fixed;
   inset: 0;
   z-index: 99990;
-  background: linear-gradient(135deg, #0F264A 0%, #1E3A8A 55%, #0F172A 100%);
+  background: radial-gradient(circle at 20% 20%, rgba(30, 58, 138, 0.94) 0%, rgba(15, 23, 42, 0.97) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .login-overlay-gate.hidden {
-  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .login-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 450px;
   background: #FFFFFF;
-  border-radius: 18px;
-  padding: 32px 30px 26px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  border-top: 5px solid var(--prakarsa-red);
-  animation: fadeInPage 0.25s ease-out;
+  border-radius: 20px;
+  padding: 32px 32px 26px;
+  box-shadow: 0 25px 65px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  border-top: 4px solid var(--prakarsa-red);
+  transform: translateY(0) scale(1);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-overlay-gate.hidden .login-card {
+  transform: translateY(14px) scale(0.97);
 }
 
 .login-brand-row {
@@ -758,68 +785,123 @@ button, input, textarea, select {
 }
 
 .app-sidebar {
-  width: 235px;
+  position: sticky;
+  top: 78px;
+  height: calc(100vh - 78px);
+  align-self: flex-start;
+  overflow-y: auto;
+  width: 244px;
   flex-shrink: 0;
   background-color: #FFFFFF;
-  border-right: 1px solid var(--border-light);
-  padding: 20px 14px;
+  border-right: 1px solid #E2E8F0;
+  padding: 22px 14px;
+  box-shadow: 4px 0 24px rgba(15, 38, 74, 0.02);
+  z-index: 90;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .nav-item {
+  position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 13px 16px;
-  border-radius: 11px;
-  border: 1px solid #E6ECF5;
-  background-color: #FFFFFF;
-  color: var(--text-navy);
-  font-size: 15px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: #334155;
+  font-size: 14.5px;
   font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-item:hover {
-  border-color: #CBD5E1;
+  border-color: #E2E8F0;
   background-color: #F8FAFC;
+  color: #0F264A;
+  transform: translateX(3px);
+}
+
+.nav-item:active {
+  transform: translateX(1px) scale(0.99);
 }
 
 .nav-item-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
+}
+
+.nav-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-item:hover .nav-icon-box {
+  background-color: #FFFFFF;
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 6px rgba(15, 38, 74, 0.06);
 }
 
 .nav-icon {
-  width: 21px;
-  height: 21px;
-  color: var(--text-navy);
+  width: 18px;
+  height: 18px;
+  color: #0F264A;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease;
+}
+
+.nav-item:hover .nav-icon {
+  transform: scale(1.06);
 }
 
 .nav-arrow {
-  width: 16px;
-  height: 16px;
-  color: var(--text-navy);
+  width: 15px;
+  height: 15px;
+  color: #94A3B8;
+  opacity: 0.7;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, color 0.22s ease;
+}
+
+.nav-item:hover .nav-arrow {
+  transform: translateX(2px);
+  opacity: 1;
+  color: #0F264A;
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, #E31E24 0%, #CC1218 100%);
-  border-color: #E31E24;
+  background: linear-gradient(135deg, #E31E24 0%, #C41219 100%);
+  border-color: rgba(255, 255, 255, 0.14);
   color: #FFFFFF;
-  box-shadow: 0 5px 14px rgba(227, 30, 36, 0.25);
+  box-shadow: 0 8px 20px -4px rgba(227, 30, 36, 0.35), 0 2px 6px rgba(227, 30, 36, 0.18);
+  transform: translateX(0);
+}
+
+.nav-item.active .nav-icon-box {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .nav-item.active .nav-icon,
 .nav-item.active .nav-arrow {
   color: #FFFFFF;
+  opacity: 1;
 }
 
 .app-main {
@@ -834,6 +916,8 @@ button, input, textarea, select {
   }
 
   .app-sidebar {
+    position: static;
+    height: auto;
     width: 100%;
     border-right: none;
     border-bottom: 1px solid var(--border-light);
@@ -860,27 +944,27 @@ button, input, textarea, select {
 .hero-banner-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(115deg, #D9151C 0%, #E31E24 55%, #C91118 100%);
-  border-radius: 16px;
-  padding: 36px 42px;
+  background: linear-gradient(120deg, #0F264A 0%, #173566 42%, #C91118 100%);
+  border-radius: 18px;
+  padding: 34px 40px;
   color: #FFFFFF;
   display: flex;
   align-items: center;
-  gap: 28px;
-  box-shadow: 0 10px 26px rgba(217, 21, 28, 0.22);
-  margin-bottom: 24px;
+  gap: 26px;
+  box-shadow: 0 14px 34px -6px rgba(15, 38, 74, 0.24);
+  margin-bottom: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Efek Pita Diagonal Merah di Sisi Kanan Banner (Sesuai Gambar 1) */
 .hero-banner-card::before {
   content: "";
   position: absolute;
   top: -40%;
-  right: 8%;
-  width: 180px;
+  right: 10%;
+  width: 200px;
   height: 220%;
-  background: rgba(255, 255, 255, 0.06);
-  transform: rotate(28deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 100%);
+  transform: rotate(24deg);
   pointer-events: none;
 }
 
@@ -888,33 +972,38 @@ button, input, textarea, select {
   content: "";
   position: absolute;
   top: -40%;
-  right: -3%;
-  width: 150px;
+  right: -2%;
+  width: 160px;
   height: 220%;
-  background: rgba(140, 0, 8, 0.24);
-  transform: rotate(28deg);
+  background: rgba(227, 30, 36, 0.28);
+  transform: rotate(24deg);
   pointer-events: none;
 }
 
 .hero-shield-icon {
   flex-shrink: 0;
-  width: 64px;
-  height: 70px;
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .hero-shield-icon svg {
-  width: 100%;
-  height: 100%;
+  width: 32px;
+  height: 32px;
 }
 
 .hero-vertical-line {
-  width: 2px;
-  height: 86px;
-  background-color: rgba(255, 255, 255, 0.55);
+  width: 1.5px;
+  height: 76px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0.08) 100%);
   flex-shrink: 0;
   z-index: 1;
 }
@@ -924,101 +1013,141 @@ button, input, textarea, select {
 }
 
 .hero-text-content h2 {
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 800;
-  letter-spacing: -0.01em;
-  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+  margin-bottom: 5px;
 }
 
 .hero-subtitle {
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-style: italic;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.96);
-  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 8px;
 }
 
 .hero-desc {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.82);
 }
 
-/* 2. KARTU AKSI PUTIH "BUAT RISK ASSESSMENT" */
+/* 2. KARTU AKSI PUTIH "BUAT RISK ASSESSMENT" & "RP3K" */
+.beranda-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
 .action-cta-card {
   background-color: #FFFFFF;
   border-radius: 16px;
   border: 1px solid #E2E8F0;
-  border-left: 6px solid var(--prakarsa-red);
-  padding: 26px 34px;
+  border-left: 5px solid var(--prakarsa-red);
+  padding: 24px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(15, 38, 74, 0.06);
-  transition: all 0.2s ease;
+  box-shadow: 0 4px 18px rgba(15, 38, 74, 0.05);
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.action-cta-card.cta-rp3k-card {
+  border-left-color: #0F264A;
 }
 
 .action-cta-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(15, 38, 74, 0.11);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -6px rgba(15, 38, 74, 0.12);
   border-color: #CBD5E1;
 }
 
 .cta-left-group {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 20px;
 }
 
 .cta-doc-icon {
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #FFF1F2;
+  border: 1px solid #FFE4E6;
+  color: var(--prakarsa-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.action-cta-card.cta-rp3k-card .cta-doc-icon {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+  color: #0F264A;
+}
+
+.action-cta-card:hover .cta-doc-icon {
+  transform: scale(1.06);
 }
 
 .cta-doc-icon svg {
-  width: 100%;
-  height: 100%;
+  width: 26px;
+  height: 26px;
 }
 
 .cta-vertical-line {
-  width: 2px;
-  height: 58px;
-  background-color: var(--prakarsa-red);
+  width: 1.5px;
+  height: 50px;
+  background-color: #E2E8F0;
   flex-shrink: 0;
 }
 
 .cta-text-content h3 {
-  font-size: 24px;
+  font-size: 19px;
   font-weight: 800;
   color: var(--text-navy);
+  letter-spacing: -0.01em;
   margin-bottom: 4px;
 }
 
 .cta-text-content p {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--text-secondary);
+  line-height: 1.45;
 }
 
 .cta-arrow-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
   background-color: var(--prakarsa-red);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(227, 30, 36, 0.3);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 4px 12px rgba(227, 30, 36, 0.25);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+.action-cta-card.cta-rp3k-card .cta-arrow-circle {
+  background-color: #0F264A;
+  box-shadow: 0 4px 12px rgba(15, 38, 74, 0.22);
 }
 
 .action-cta-card:hover .cta-arrow-circle {
   transform: translateX(4px);
-  background-color: var(--prakarsa-red-dark);
+}
+
+@media (max-width: 920px) {
+  .beranda-actions-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 
@@ -1083,13 +1212,270 @@ button, input, textarea, select {
   color: #CBD5E1;
 }
 
-/* PENGATUR TAMPILAN PER-TAHAP (STEP 1 vs STEP 2) */
+/* PENGATUR TAMPILAN PER-TAHAP (STEP 1 vs STEP 2 vs STEP 3) */
 .ra-step-view {
   display: none;
+  opacity: 0;
+  transform: translateY(6px);
 }
 
 .ra-step-view.active {
   display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: smoothPageReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* PANEL PENYARANAN OTOMATIS (THA & RP3K BERDASARKAN BAHAYA RA) */
+.smart-suggestion-panel {
+  background: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 100%);
+  border: 1.5px solid #BAE6FD;
+  border-left: 5px solid #0284C7;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.07);
+}
+
+.smart-suggestion-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.smart-suggestion-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.smart-suggestion-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.24);
+}
+
+.smart-suggestion-text h4 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0F264A;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.smart-suggestion-text p {
+  font-size: 13.5px;
+  color: #334155;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.btn-apply-all-suggestions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #0F264A 0%, #1E3A8A 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(15, 38, 74, 0.2);
+}
+
+.btn-apply-all-suggestions:hover {
+  background: linear-gradient(135deg, #E31E24 0%, #B91C1C 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(227, 30, 36, 0.28);
+}
+
+.smart-suggestion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-suggestion-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #FFFFFF;
+  color: #0F264A;
+  border: 1.5px solid #7DD3FC;
+  border-radius: 10px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 5px rgba(2, 132, 199, 0.06);
+}
+
+.btn-suggestion-chip:hover {
+  background: #E0F2FE;
+  border-color: #0284C7;
+  transform: translateY(-1px);
+}
+
+.btn-suggestion-chip .chip-check-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #E0F2FE;
+  color: #0369A1;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-suggestion-chip.chip-applied,
+.btn-suggestion-chip.applied {
+  background: #ECFDF5;
+  border-color: #34D399;
+  color: #065F46;
+}
+
+.btn-suggestion-chip.chip-applied .chip-check-dot {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.tha-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #0F264A;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.tha-category-card.recommended-cat {
+  border-color: #0284C7;
+}
+
+/* KARTU PENGHUBUNG RA KE RP3K DI TAHAP 3 */
+.rp3k-bridge-card {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 65%, #FEF3C7 100%);
+  border: 1.5px solid #FCD34D;
+  border-left: 5px solid #D97706;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.08);
+}
+
+.rp3k-bridge-left {
+  flex: 1;
+  min-width: 260px;
+}
+
+.rp3k-bridge-left h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0F264A;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rp3k-bridge-left p {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.btn-bridge-rp3k,
+.btn-goto-rp3k-bridge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #0F264A 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 11px;
+  padding: 12px 20px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 16px rgba(15, 38, 74, 0.22);
+}
+
+.btn-bridge-rp3k:hover,
+.btn-goto-rp3k-bridge:hover {
+  background: linear-gradient(135deg, #E31E24 0%, #B91C1C 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(227, 30, 36, 0.3);
+}
+
+/* TOMBOL OUTLINE MODERN (UNTUK TOMBOL KEMBALI KE PENGAJUAN RA & BUAT FORM BARU) */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #FFFFFF;
+  color: #0F264A;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 5px rgba(15, 38, 74, 0.05);
+}
+
+.btn-outline:hover {
+  background: #F1F5F9;
+  border-color: #0F264A;
+  color: #0F264A;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 38, 74, 0.1);
+}
+
+.btn-outline.btn-outline-accent {
+  background: #FFF1F2;
+  color: #E31E24;
+  border-color: #FECDD3;
+}
+
+.btn-outline.btn-outline-accent:hover {
+  background: #E31E24;
+  border-color: #E31E24;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(227, 30, 36, 0.25);
 }
 
 .form-card {
@@ -1470,12 +1856,13 @@ button, input, textarea, select {
 /* KOTAK KOREKSI & REKOMENDASI KALIMAT PINTAR K3 (BAHAYA & DAMPAK) */
 .k3-smart-box {
   display: none;
-  margin-top: 8px;
-  border-radius: 9px;
-  padding: 10px 13px;
-  font-size: 13px;
-  line-height: 1.45;
-  transition: all 0.16s ease;
+  margin-top: 10px;
+  border-radius: 11px;
+  padding: 12px 15px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 8px rgba(15, 38, 74, 0.04);
 }
 
 .k3-smart-box.visible {
@@ -1483,23 +1870,27 @@ button, input, textarea, select {
 }
 
 .k3-smart-box.is-correction {
-  background-color: #FEF2F2;
+  background: linear-gradient(135deg, #FEF2F2 0%, #FFF5F5 100%);
   border: 1.5px solid #FCA5A5;
   border-left: 5px solid #DC2626;
   color: #991B1B;
 }
 
 .k3-smart-box.is-suggestion {
-  background-color: #F8FAFC;
-  border: 1px solid #CBD5E1;
-  border-left: 4px solid #0F264A;
+  background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
+  border: 1.5px solid #CBD5E1;
+  border-left: 5px solid #0F264A;
   color: #334155;
 }
 
 .k3-smart-header {
-  font-weight: 700;
-  margin-bottom: 7px;
-  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.4;
 }
 
 .k3-smart-box.is-correction .k3-smart-header {
@@ -1513,27 +1904,29 @@ button, input, textarea, select {
 .k3-chips-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .k3-chip-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   background-color: #FFFFFF;
   color: #0F264A;
-  border: 1px solid #94A3B8;
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 12.5px;
-  font-weight: 700;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 9px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: all 0.16s ease;
   text-align: left;
+  box-shadow: 0 1px 3px rgba(15, 38, 74, 0.04);
 }
 
 .k3-smart-box.is-correction .k3-chip-btn {
-  border-color: #F87171;
+  border-color: #FCA5A5;
   color: #991B1B;
 }
 
@@ -1542,6 +1935,7 @@ button, input, textarea, select {
   border-color: #0F264A;
   color: #FFFFFF;
   transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 38, 74, 0.14);
 }
 
 .k3-smart-box.is-correction .k3-chip-btn:hover {
@@ -1609,14 +2003,14 @@ button, input, textarea, select {
 
 .risk-smart-rec-box {
   display: none;
-  margin-top: 8px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background-color: #F8FAFC;
-  border: 1px dashed #94A3B8;
+  margin-top: 10px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #F0F9FF 0%, #F8FAFC 100%);
+  border: 1px solid #BAE6FD;
   border-left: 4px solid #0284C7;
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: #334155;
 }
 
@@ -1627,31 +2021,32 @@ button, input, textarea, select {
 .risk-smart-rec-reason {
   display: block;
   color: #334155;
-  margin-top: 6px;
+  margin-top: 7px;
   margin-bottom: 0;
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .risk-rec-chips-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .risk-rec-chip-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   background-color: #FFFFFF;
   color: #0F264A;
   border: 1.5px solid #0284C7;
-  border-radius: 999px;
-  padding: 5px 13px;
-  font-size: 12.5px;
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: all 0.16s ease;
+  box-shadow: 0 2px 4px rgba(2, 132, 199, 0.08);
 }
 
 .risk-rec-chip-btn.is-alt-chip {
@@ -1762,14 +2157,37 @@ button, input, textarea, select {
 
 /* 4. TIM KAJI RISIKO & 4 BARIS TETAP RA REVIEWER BERWARNA */
 .signature-policy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: linear-gradient(135deg, #F0F9FF 0%, #F8FAFC 100%);
+  border: 1px solid #BAE6FD;
+  border-left: 4px solid #0284C7;
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #1E293B;
+  margin-bottom: 14px;
+}
+
+.field-top-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  color: #334155;
   background-color: #F8FAFC;
   border: 1px solid #E2E8F0;
-  border-left: 4px solid #0284C7;
-  padding: 10px 14px;
+  border-left: 3.5px solid #0F264A;
   border-radius: 8px;
-  font-size: 14px;
-  color: var(--text-primary);
-  margin-bottom: 12px;
+  padding: 9px 13px;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.field-top-hint strong {
+  color: var(--text-navy);
 }
 
 .reviewer-guide-banner {
@@ -2539,19 +2957,51 @@ button, input, textarea, select {
 }
 
 .tha-top-instruction-box {
-  background-color: #FFFBEB;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
   border: 1px solid #FDE68A;
-  border-left: 5px solid #F59E0B;
+  border-left: 4.5px solid #F59E0B;
   color: #78350F;
   padding: 12px 16px;
-  border-radius: 10px;
-  font-size: 14px;
-  line-height: 1.5;
+  border-radius: 11px;
+  font-size: 13.5px;
+  line-height: 1.55;
   margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.06);
 }
 
 .tha-top-instruction-box strong {
   color: #0F264A;
+}
+
+.guide-icon-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: rgba(15, 38, 74, 0.08);
+  color: #0F264A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.guide-icon-badge.amber {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.guide-icon-badge.blue {
+  background: #E0F2FE;
+  color: #0284C7;
+}
+
+.guide-icon-badge.red {
+  background: #FEE2E2;
+  color: #DC2626;
 }
 
 .tha-toolbar-card {
@@ -2825,22 +3275,23 @@ button, input, textarea, select {
   background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
   color: #FFFFFF;
   border: none;
-  border-radius: 9px;
-  padding: 13px 18px;
+  border-radius: 10px;
+  padding: 13px 20px;
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
-  transition: all 0.18s ease;
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.24);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 9px;
   text-align: center;
 }
 
 .btn-download-excel:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.34);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.34);
 }
 
 .btn-download-pdf {
@@ -2848,22 +3299,23 @@ button, input, textarea, select {
   background: linear-gradient(135deg, #E31E24 0%, #B91C1C 100%);
   color: #FFFFFF;
   border: none;
-  border-radius: 9px;
-  padding: 13px 18px;
+  border-radius: 10px;
+  padding: 13px 20px;
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(227, 30, 36, 0.25);
-  transition: all 0.18s ease;
+  box-shadow: 0 6px 16px rgba(227, 30, 36, 0.24);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 9px;
   text-align: center;
 }
 
 .btn-download-pdf:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(227, 30, 36, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(227, 30, 36, 0.35);
 }
 
 .btn-convert-xlsx-pdf {
@@ -3921,6 +4373,9 @@ button, input, textarea, select {
       </div>
 
       <form id="prakarsaLoginForm" class="login-form" autocomplete="off">
+        <div class="login-switch-notice" id="loginSwitchRoleNotice" style="display:none; background:#F0F9FF; border:1px solid #BAE6FD; color:#0369A1; border-radius:10px; padding:10px 12px; font-size:12.5px; font-weight:700; margin-bottom:2px;">
+          Konfirmasi Keamanan: Masukkan password untuk beralih ke jabatan / peran yang dipilih.
+        </div>
         <div class="login-error-alert" id="loginErrorAlert">
           Peran atau Password yang Anda masukkan belum sesuai. Silakan periksa kembali pilihan peran dan password Anda.
         </div>
@@ -3969,9 +4424,14 @@ button, input, textarea, select {
           </div>
         </div>
 
-        <button type="submit" class="btn-login-submit">
-          Masuk ke Sistem
-        </button>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button type="button" id="btnCancelRoleSwitch" style="display:none; flex:0 0 auto; padding:13px 16px; border-radius:10px; border:1.5px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:13.5px; font-weight:700; cursor:pointer;">
+            Batal
+          </button>
+          <button type="submit" class="btn-login-submit" style="flex:1;">
+            Masuk ke Sistem
+          </button>
+        </div>
       </form>
 
       <div class="login-footer-note">
@@ -4095,24 +4555,32 @@ button, input, textarea, select {
       <nav class="sidebar-nav">
         <button type="button" class="nav-item active" data-page="beranda" id="navBeranda">
           <span class="nav-item-left">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3L3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3z"/>
-            </svg>
+            <span class="nav-icon-box">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect>
+                <rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect>
+                <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect>
+                <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect>
+              </svg>
+            </span>
             <span class="nav-label">Beranda</span>
           </span>
-          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 6 15 12 9 18"></polyline>
           </svg>
         </button>
 
         <button type="button" class="nav-item" data-page="ra" id="navRA">
           <span class="nav-item-left">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L4 5.5v6.1c0 5.1 3.4 9.8 8 11.4 4.6-1.6 8-6.3 8-11.4V5.5L12 2zm0 3.1l5.5 2.4v4.2c0 3.7-2.3 7.2-5.5 8.6V5.1z"/>
-            </svg>
+            <span class="nav-icon-box">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5L4.5 5.8v5.7c0 5.25 3.2 9.85 7.5 11.5 4.3-1.65 7.5-6.25 7.5-11.5V5.8L12 2.5z"></path>
+                <path d="M9 12.2l2.1 2.1 4.2-4.2"></path>
+              </svg>
+            </span>
             <span class="nav-label">RA</span>
           </span>
-          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 6 15 12 9 18"></polyline>
           </svg>
         </button>
@@ -4120,16 +4588,17 @@ button, input, textarea, select {
         <!-- Menu Pengajuan RA (Khusus PTWC) -->
         <button type="button" class="nav-item" data-page="pengajuan" id="navPengajuan" style="display:none;">
           <span class="nav-item-left">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <path d="M9 15l2 2 4-4"></path>
-            </svg>
+            <span class="nav-icon-box">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-6l-2 3h-4l-2-3H2"></path>
+                <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+              </svg>
+            </span>
             <span class="nav-label">Pengajuan RA</span>
           </span>
           <span class="nav-item-right">
             <span class="nav-count-badge" id="navPengajuanBadge">0</span>
-            <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 6 15 12 9 18"></polyline>
             </svg>
           </span>
@@ -4137,51 +4606,56 @@ button, input, textarea, select {
 
         <button type="button" class="nav-item" data-page="status" id="navStatus">
           <span class="nav-item-left">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="13" width="4" height="7" rx="1"></rect>
-              <rect x="10" y="9" width="4" height="11" rx="1"></rect>
-              <rect x="17" y="4" width="4" height="16" rx="1"></rect>
-            </svg>
+            <span class="nav-icon-box">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="M7 15l4-4 3 3 5-6"></path>
+              </svg>
+            </span>
             <span class="nav-label">Status</span>
           </span>
           <span class="nav-item-right">
             <span class="nav-count-badge" id="navStatusBadge">0</span>
-            <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 6 15 12 9 18"></polyline>
             </svg>
           </span>
         </button>
 
-        <!-- Menu Database (Khusus POV SC, RAF, dan PTWC — Arsip RA yang Telah Disetujui) -->
+        <!-- Menu Data RA (Khusus POV SC, RAF, dan PTWC — Seluruh Dokumen RA yang Telah Dibuat / Disimpan) -->
         <button type="button" class="nav-item" data-page="database" id="navDatabase" style="display:none;">
           <span class="nav-item-left">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-            </svg>
-            <span class="nav-label">Database</span>
+            <span class="nav-icon-box">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"></path>
+                <path d="M4 15a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3z"></path>
+                <line x1="8" y1="7.5" x2="8.01" y2="7.5"></line>
+                <line x1="8" y1="16.5" x2="8.01" y2="16.5"></line>
+              </svg>
+            </span>
+            <span class="nav-label">Data RA</span>
           </span>
           <span class="nav-item-right">
             <span class="nav-count-badge" id="navDatabaseBadge">0</span>
-            <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 6 15 12 9 18"></polyline>
             </svg>
           </span>
         </button>
 
-        <!-- Menu Baru: RP3K (Rencana Pertolongan Pertama Pada Kecelakaan) — Mandiri / Terpisah dari RA -->
+        <!-- Menu RP3K (Rencana Pertolongan Pertama Pada Kecelakaan) -->
         <button type="button" class="nav-item" data-page="rp3k" id="navRP3K">
           <span class="nav-item-left">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="5" width="18" height="16" rx="2.5"></rect>
-              <path d="M8 5V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path>
-              <line x1="12" y1="10" x2="12" y2="16"></line>
-              <line x1="9" y1="13" x2="15" y2="13"></line>
-            </svg>
+            <span class="nav-icon-box">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="18" height="14" rx="3"></rect>
+                <path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6"></path>
+                <path d="M12 10.2v5.6M9.2 13h5.6"></path>
+              </svg>
+            </span>
             <span class="nav-label">RP3K</span>
           </span>
-          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 6 15 12 9 18"></polyline>
           </svg>
         </button>
@@ -4199,42 +4673,64 @@ button, input, textarea, select {
         <div class="hero-banner-card">
           <div class="hero-shield-icon">
             <svg viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M32 4L8 14.5V33.5C8 49.8 18.2 64.2 32 69C45.8 64.2 56 49.8 56 33.5V14.5L32 4Z" stroke="white" stroke-width="4.5" stroke-linejoin="round"/>
-              <path d="M22 36.5L28.8 43.3L43 29" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 6L10 15.6V33.2C10 48.2 19.4 61.6 32 66.2C44.6 61.6 54 48.2 54 33.2V15.6L32 6Z" stroke="white" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M23 36L29.2 42.2L41.5 29.8" stroke="white" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <div class="hero-vertical-line"></div>
           <div class="hero-text-content">
             <h2>Selamat datang di PRAKARSA</h2>
             <p class="hero-subtitle">“PHE WMO Risk Assessment Knowledge Assistant for Review &amp; Safety Authorization”</p>
-            <p class="hero-desc">Sistem pembantu pembuatan dokumen Risk Assessment yang informatif dan edukatif</p>
+            <p class="hero-desc">Sistem pembantu pembuatan dokumen Risk Assessment &amp; RP3K yang informatif, terintegrasi, dan edukatif</p>
           </div>
         </div>
 
-        <div class="action-cta-card" id="btnStartRA" role="button" tabindex="0">
-          <div class="cta-left-group">
-            <div class="cta-doc-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="8" y="6" width="30" height="38" rx="4" stroke="#E31E24" stroke-width="3.2"/>
-                <line x1="15" y1="16" x2="31" y2="16" stroke="#E31E24" stroke-width="3" stroke-linecap="round"/>
-                <line x1="15" y1="24" x2="31" y2="24" stroke="#E31E24" stroke-width="3" stroke-linecap="round"/>
-                <line x1="15" y1="32" x2="24" y2="32" stroke="#E31E24" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="39" cy="39" r="11" fill="#E31E24"/>
-                <path d="M39 34V44M34 39H44" stroke="white" stroke-width="3" stroke-linecap="round"/>
-              </svg>
+        <div class="beranda-actions-grid">
+          <div class="action-cta-card" id="btnStartRA" role="button" tabindex="0">
+            <div class="cta-left-group">
+              <div class="cta-doc-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 6L9 12.5V24.5C9 34.8 15.4 43.9 24 47C32.6 43.9 39 34.8 39 24.5V12.5L24 6Z" stroke="#E31E24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M18 25.5L22.2 29.7L30.5 21.2" stroke="#E31E24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="cta-vertical-line"></div>
+              <div class="cta-text-content">
+                <h3>Buat Risk Assessment</h3>
+                <p>Isi informasi pekerjaan, identifikasi bahaya, rekomendasi THA otomatis, dan ajukan nomor ke PTWC.</p>
+              </div>
             </div>
-            <div class="cta-vertical-line"></div>
-            <div class="cta-text-content">
-              <h3>Buat Risk Assessment</h3>
-              <p>Isi informasi pekerjaan, identifikasi bahaya, dan tentukan tingkat risiko dengan mudah.</p>
+
+            <div class="cta-arrow-circle">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
             </div>
           </div>
 
-          <div class="cta-arrow-circle">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
+          <div class="action-cta-card cta-secondary" id="btnStartRP3KFromHome" role="button" tabindex="0">
+            <div class="cta-left-group">
+              <div class="cta-doc-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="13" width="32" height="25" rx="5" stroke="#0284C7" stroke-width="2.6"/>
+                  <path d="M18 13V10C18 8.34315 19.3431 7 21 7H27C28.6569 7 30 8.34315 30 10V13" stroke="#0284C7" stroke-width="2.6"/>
+                  <path d="M24 20V31M18.5 25.5H29.5" stroke="#0284C7" stroke-width="2.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="cta-vertical-line"></div>
+              <div class="cta-text-content">
+                <h3>Buat Lembar RP3K</h3>
+                <p>Checklist 22 potensi keadaan darurat P3K yang dapat terhubung otomatis dari data &amp; bahaya RA.</p>
+              </div>
+            </div>
+
+            <div class="cta-arrow-circle">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
           </div>
         </div>
       </section>
@@ -4305,7 +4801,15 @@ button, input, textarea, select {
               <div class="form-subsection">
                 <label class="subsection-title" for="specificLocation">Lokasi spesifik <span class="required-badge">* Wajib diisi</span></label>
                 <div class="field-top-hint" id="specificLocationGuideBox" style="margin-bottom:8px;">
-                  Panduan Lokasi Spesifik: Pilih salah satu <strong>Area Pekerjaan</strong> di atas, lalu tuliskan detail titik/unit/ruangan kerja secara spesifik, padat, dan jelas.
+                  <span class="guide-icon-badge blue">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11z"></path>
+                      <circle cx="12" cy="10" r="2.5"></circle>
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>Panduan Lokasi Spesifik:</strong> Pilih <strong>Area Pekerjaan</strong> di atas, lalu tuliskan titik atau unit kerja secara spesifik (contoh: <em>Unit TGRI / Bay 2 Workshop</em>).
+                  </div>
                 </div>
                 <div class="input-with-icon bg-tinted" id="specificLocationWrap">
                   <span class="input-icon">
@@ -4318,7 +4822,7 @@ button, input, textarea, select {
                     type="text"
                     id="specificLocation"
                     name="specificLocation"
-                    placeholder="Tuliskan lokasi secara spesifik namun padat dan jelas, contoh: AREA PROCESS UNIT — TGRI"
+                    placeholder="Contoh: Area Process Unit — Jalur Inlet Separator / TGRI"
                   />
                 </div>
                 <div data-col-note-box="t1_lokasi"></div>
@@ -4335,7 +4839,16 @@ button, input, textarea, select {
                 <div class="field-group">
                   <label class="field-label" for="raNumber">RA No. (Nomor RA) <span class="optional-tag">(Dapat dikosongi)</span></label>
                   <div class="field-top-hint">
-                    Petunjuk: <strong>Dapat dikosongi</strong> apabila Nomor RA akan diisi nanti secara tertulis.
+                    <span class="guide-icon-badge">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>Info Nomor RA:</strong> Kosongkan jika nomor akan diberikan oleh <strong>PTWC</strong> setelah pengajuan.
+                    </div>
                   </div>
                   <div class="input-with-icon">
                     <span class="input-icon">
@@ -4346,7 +4859,7 @@ button, input, textarea, select {
                         <line x1="8" y1="17" x2="13" y2="17"></line>
                       </svg>
                     </span>
-                    <input type="text" id="raNumber" name="raNumber" placeholder="Masukkan Nomor RA (dapat dikosongi)" />
+                    <input type="text" id="raNumber" name="raNumber" placeholder="Masukkan Nomor RA (atau kosongkan untuk diisi PTWC)" />
                   </div>
                 </div>
 
@@ -4378,7 +4891,7 @@ button, input, textarea, select {
                 <span data-col-note-btn="t1_deskripsi"></span>
               </div>
               <p class="section-guide-text">
-                Panduan Pengisian: Tuliskan deskripsi aktivitas pekerjaan yang akan dilakukan beserta peralatan kerja yang digunakan secara <strong>jelas, padat, dan spesifik</strong>.
+                Tuliskan aktivitas utama pekerjaan beserta peralatan kerja yang digunakan secara <strong>ringkas dan spesifik</strong>.
               </p>
               <div class="input-with-icon textarea-with-icon" id="jobDescriptionWrap">
                 <span class="input-icon">
@@ -4393,7 +4906,7 @@ button, input, textarea, select {
                   id="jobDescription"
                   name="jobDescription"
                   rows="3"
-                  placeholder="Tuliskan deskripsi pekerjaan Anda dengan jelas, padat, dan spesifik. Contoh: Memperbaiki komponen di TGRI menggunakan hand tools dan power tools."
+                  placeholder="Contoh: Pemeliharaan dan perbaikan sambungan pipa di unit TGRI menggunakan hand tools dan kunci torsi."
                 ></textarea>
               </div>
               <div data-col-note-box="t1_deskripsi"></div>
@@ -4410,25 +4923,32 @@ button, input, textarea, select {
               </div>
 
               <div class="signature-policy-note">
-                <strong>Panduan Tanda Tangan:</strong> Pengunggahan <em>soft file</em> tanda tangan digital bersifat <strong>opsional</strong> (digunakan apabila otorisasi dilakukan secara jarak jauh). Jika kondisi memungkinkan, gunakan <strong>tanda tangan asli (basah)</strong> pada dokumen cetak.
+                <span class="guide-icon-badge blue">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Panduan Tanda Tangan:</strong> Tersedia 3 jabatan utama (<strong>Risk Assessment Facilitator</strong>, <strong>Area Authority</strong>, dan <strong>Performing Authority</strong>). Upload <em>softfile</em> TTD bersifat <strong>opsional</strong> (dapat ditandatangani basah saat dicetak).
+                </div>
               </div>
 
               <div id="teamMembersContainer">
+                <!-- BARIS 1: RISK ASSESSMENT FACILITATOR -->
                 <div class="person-grid-3col team-member-row">
                   <div class="field-group">
-                    <label class="field-label">Nama Tim <span class="required-star">*</span></label>
+                    <label class="field-label">Nama Tim #1 <span class="required-star">*</span></label>
                     <div class="input-with-icon">
                       <span class="input-icon">
                         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                          <line x1="8" y1="13" x2="16" y2="13"></line>
-                          <line x1="8" y1="17" x2="13" y2="17"></line>
+                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="12" cy="7" r="4"></circle>
                         </svg>
                       </span>
-                      <input type="text" name="teamName[]" placeholder="Masukkan nama anggota tim kaji risiko" />
+                      <input type="text" name="teamName[]" placeholder="Masukkan nama Risk Assessment Facilitator" />
                     </div>
                   </div>
-
                   <div class="field-group">
                     <label class="field-label">Jabatan <span class="required-star">*</span></label>
                     <div class="input-with-icon select-with-icon">
@@ -4440,16 +4960,117 @@ button, input, textarea, select {
                         </svg>
                       </span>
                       <select name="teamRole[]" class="role-select-dropdown">
-                        <option value="" disabled selected>Pilih jabatan tim kaji risiko</option>
-                        <option value="Risk Assessment Facilitator">Risk Assessment Facilitator</option>
-                        <option value="AA">AA (Area Authority)</option>
-                        <option value="PA">PA (Performing Authority)</option>
+                        <option value="" disabled>Pilih jabatan tim kaji risiko</option>
+                        <option value="Risk Assessment Facilitator" selected>Risk Assessment Facilitator</option>
+                        <option value="AA">Area Authority (AA)</option>
+                        <option value="PA">Performing Authority (PA)</option>
                         <option value="Member">Member</option>
-                        <option value="SC">SC (Site Controller)</option>
+                        <option value="SC">Site Controller (SC)</option>
                       </select>
                     </div>
                   </div>
+                  <div class="field-group">
+                    <label class="field-label">Tanda Tangan <span class="optional-tag">(Opsional)</span></label>
+                    <div class="team-sign-action-row">
+                      <label class="input-with-icon file-signature-box">
+                        <span class="input-icon">
+                          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                          </svg>
+                        </span>
+                        <span class="signature-placeholder">Unggah soft file tanda tangan (opsional)</span>
+                        <input type="file" name="teamSign[]" accept="image/*,.pdf" class="hidden-file-input" />
+                      </label>
+                      <button type="button" class="btn-remove-team-member" title="Hapus personil ini">Hapus</button>
+                    </div>
+                  </div>
+                </div>
 
+                <!-- BARIS 2: AREA AUTHORITY -->
+                <div class="person-grid-3col team-member-row">
+                  <div class="field-group">
+                    <label class="field-label">Nama Tim #2 <span class="required-star">*</span></label>
+                    <div class="input-with-icon">
+                      <span class="input-icon">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                      </span>
+                      <input type="text" name="teamName[]" placeholder="Masukkan nama Area Authority (AA)" />
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">Jabatan <span class="required-star">*</span></label>
+                    <div class="input-with-icon select-with-icon">
+                      <span class="input-icon">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                          <line x1="7" y1="9" x2="17" y2="9"></line>
+                          <line x1="7" y1="14" x2="13" y2="14"></line>
+                        </svg>
+                      </span>
+                      <select name="teamRole[]" class="role-select-dropdown">
+                        <option value="" disabled>Pilih jabatan tim kaji risiko</option>
+                        <option value="Risk Assessment Facilitator">Risk Assessment Facilitator</option>
+                        <option value="AA" selected>Area Authority (AA)</option>
+                        <option value="PA">Performing Authority (PA)</option>
+                        <option value="Member">Member</option>
+                        <option value="SC">Site Controller (SC)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">Tanda Tangan <span class="optional-tag">(Opsional)</span></label>
+                    <div class="team-sign-action-row">
+                      <label class="input-with-icon file-signature-box">
+                        <span class="input-icon">
+                          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                          </svg>
+                        </span>
+                        <span class="signature-placeholder">Unggah soft file tanda tangan (opsional)</span>
+                        <input type="file" name="teamSign[]" accept="image/*,.pdf" class="hidden-file-input" />
+                      </label>
+                      <button type="button" class="btn-remove-team-member" title="Hapus personil ini">Hapus</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- BARIS 3: PERFORMING AUTHORITY -->
+                <div class="person-grid-3col team-member-row">
+                  <div class="field-group">
+                    <label class="field-label">Nama Tim #3 <span class="required-star">*</span></label>
+                    <div class="input-with-icon">
+                      <span class="input-icon">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                      </span>
+                      <input type="text" name="teamName[]" placeholder="Masukkan nama Performing Authority (PA)" />
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">Jabatan <span class="required-star">*</span></label>
+                    <div class="input-with-icon select-with-icon">
+                      <span class="input-icon">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                          <line x1="7" y1="9" x2="17" y2="9"></line>
+                          <line x1="7" y1="14" x2="13" y2="14"></line>
+                        </svg>
+                      </span>
+                      <select name="teamRole[]" class="role-select-dropdown">
+                        <option value="" disabled>Pilih jabatan tim kaji risiko</option>
+                        <option value="Risk Assessment Facilitator">Risk Assessment Facilitator</option>
+                        <option value="AA">Area Authority (AA)</option>
+                        <option value="PA" selected>Performing Authority (PA)</option>
+                        <option value="Member">Member</option>
+                        <option value="SC">Site Controller (SC)</option>
+                      </select>
+                    </div>
+                  </div>
                   <div class="field-group">
                     <label class="field-label">Tanda Tangan <span class="optional-tag">(Opsional)</span></label>
                     <div class="team-sign-action-row">
@@ -4885,9 +5506,19 @@ button, input, textarea, select {
 
             <!-- Kotak Petunjuk Pengisian THA di Paling Atas -->
             <div class="tha-top-instruction-box">
-              <strong>Petunjuk Pengisian Task Hazard Assessment (THA):</strong>
-              Anda <strong>tidak perlu mengisi seluruh kolom kategori</strong> di bawah ini. Cukup <strong>pilih dan centang kategori bahaya beserta langkah pengendalian yang diperlukan saja</strong> sesuai dengan tahapan dan kondisi nyata pekerjaan Anda di lapangan.
+              <span class="guide-icon-badge amber">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </span>
+              <div>
+                <strong>Petunjuk Pengisian THA:</strong> Cukup <strong>centang kategori bahaya dan langkah pengendalian yang relevan</strong> dengan pekerjaan Anda (tidak perlu mengisi seluruh 28 kategori).
+              </div>
             </div>
+
+            <!-- Panel Penyaranan Otomatis THA Berdasarkan Bahaya & Risiko Tahap 1 & Tahap 2 -->
+            <div id="thaSmartSuggestionBox"></div>
 
             <!-- Bar Kontrol Pencarian & Filter THA -->
             <div class="form-card tha-toolbar-card">
@@ -4921,7 +5552,7 @@ button, input, textarea, select {
                 <div>
                   <h2 class="section-heading">Unduh Dokumen Risk Assessment Resmi (Excel &amp; PDF 3 Halaman)</h2>
                   <p class="section-guide-text" style="margin-bottom:0;">
-                    Pilih format unduhan yang Anda butuhkan. Seluruh data wajib diisi pada Tahap 1 dan Tahap 2 harus telah lengkap sebelum dokumen dapat diunduh atau dicetak.
+                    Pilih format unduhan di bawah. Pastikan data wajib di Tahap 1 &amp; Tahap 2 telah terisi lengkap.
                   </p>
                 </div>
               </div>
@@ -4930,13 +5561,50 @@ button, input, textarea, select {
 
               <div class="download-actions-row-2">
                 <button type="button" class="btn-download-excel" id="btnDownloadFilledExcel">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
                   <span>Download Dokumen RA (.xlsx)</span>
                 </button>
 
                 <button type="button" class="btn-download-pdf" id="btnDownloadFilledPdf">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <polyline points="9 15 12 18 15 15"></polyline>
+                  </svg>
                   <span>Download Dokumen RA (.pdf)</span>
                 </button>
               </div>
+            </div>
+
+            <!-- PANEL JEMBATAN OTOMATIS KE RP3K (TERHUBUNG DARI DATA & BAHAYA RA) -->
+            <div class="rp3k-bridge-card" id="raToRp3kBridgeCard">
+              <div class="rp3k-bridge-left">
+                <h4>
+                  <span class="guide-icon-badge amber">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="6" width="18" height="14" rx="3"></rect>
+                      <path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6"></path>
+                      <path d="M12 10.2v5.6M9.2 13h5.6"></path>
+                    </svg>
+                  </span>
+                  <span>Lanjutkan ke Pengisian RP3K (Terhubung Otomatis dari RA)</span>
+                </h4>
+                <p>
+                  Informasi Pekerjaan (Nomor, Lokasi, Deskripsi, serta Nama &amp; TTD PA/AA) otomatis disalin ke lembar RP3K disertai <strong>rekomendasi kategori darurat yang paling sesuai dengan bahaya RA Anda</strong>.
+                </p>
+              </div>
+              <button type="button" class="btn-bridge-rp3k" id="btnGoToRp3kFromRA">
+                <span>Lanjut Isi RP3K (Sinkron dari RA Ini)</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
             </div>
 
             <!-- TOMBOL AKSI BAWAH TAHAP 3 -->
@@ -4946,10 +5614,10 @@ button, input, textarea, select {
               </button>
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <button type="button" class="btn-send-revisi" id="btnPtwcResendBottom" style="display:none; padding:12px 22px; font-size:14px;">
-                  <span>Kirim Ulang (Hasil Review &amp; Nomor RA ke Pekerja)</span>
+                  <span>Kirim Ulang (Hasil Review, Nomor RA &amp; RP3K ke Pekerja)</span>
                 </button>
                 <button type="submit" class="btn-primary-next" id="btnFinishRA">
-                  <span id="btnFinishRALabel">Ajukan Ke PTWC</span>
+                  <span id="btnFinishRALabel">Ajukan ke PTWC (Minta Nomor RA &amp; RP3K)</span>
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
@@ -5029,19 +5697,19 @@ button, input, textarea, select {
       </section>
 
       <!-- =====================================================
-           HALAMAN DATABASE RA DISETUJUI (KHUSUS POV SC, RAF, DAN PTWC)
+           HALAMAN DATA RA (KHUSUS POV SC, PTWC, DAN RAF — SELURUH DOKUMEN RA)
            ===================================================== -->
       <section class="page-section" id="page-database">
         <div class="status-header-bar">
           <div>
-            <h1 class="page-title">Database Risk Assessment Disetujui</h1>
+            <h1 class="page-title">Data RA — Arsip Seluruh Dokumen Risk Assessment</h1>
             <p class="status-subtitle">
-              Pusat penyimpanan terotorisasi khusus untuk <strong>Site Controller (SC)</strong>, <strong>Risk Assesment Facilitator (RAF)</strong>, dan <strong>PTWC</strong>. Setiap dokumen RA yang telah <strong>Disetujui</strong> otomatis tersimpan secara aman di dalam database ini.
+              Pusat penyimpanan seluruh dokumen Risk Assessment yang telah dibuat dan diajukan untuk <strong>PTWC</strong>, <strong>Site Controller (SC)</strong>, dan <strong>Risk Assesment Facilitator (RAF)</strong>. Anda dapat memantau seluruh RA, melihat detailnya, atau mengunduh Excel &amp; PDF.
             </p>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="status-badge status-approved" id="dbCloudStatusPill" style="padding:7px 13px;">
-              ✓ Database Aman &amp; Aktif (Real-Time Sync)
+              ✓ Data RA Tersimpan Otomatis (Real-Time Sync)
             </span>
             <button type="button" class="btn-edu-toggle" id="btnToggleCloudConfig">
               Pengaturan Cloud &amp; Backup
@@ -5083,21 +5751,21 @@ button, input, textarea, select {
               <button type="button" class="btn-table-action" id="btnSyncCloudNow">Tarik &amp; Sinkronkan Data Sekarang</button>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn-table-action" id="btnExportDatabaseJson">⬇ Ekspor Backup Database (.json)</button>
+              <button type="button" class="btn-table-action" id="btnExportDatabaseJson">⬇ Ekspor Backup Data RA (.json)</button>
               <label class="btn-table-action" style="cursor:pointer; margin:0;">
-                ⬆ Impor Backup Database (.json)
+                ⬆ Impor Backup Data RA (.json)
                 <input type="file" id="dbImportJsonInput" accept=".json" hidden />
               </label>
             </div>
           </div>
         </div>
 
-        <!-- Ringkasan Statistik Database RA Disetujui -->
+        <!-- Ringkasan Statistik Data RA -->
         <div class="db-stats-grid" id="dbStatsGrid">
           <div class="db-stat-card">
-            <span class="db-stat-label">Total RA Disetujui</span>
+            <span class="db-stat-label">Total Seluruh Data RA</span>
             <strong class="db-stat-value" id="dbStatTotalApproved">0</strong>
-            <span class="db-stat-sub">Tersimpan di Database</span>
+            <span class="db-stat-sub">Tersimpan di Data RA</span>
           </div>
           <div class="db-stat-card border-hotwork">
             <span class="db-stat-label">Hot Work / Pekerjaan Panas</span>
@@ -5116,17 +5784,23 @@ button, input, textarea, select {
           </div>
         </div>
 
-        <!-- Bar Pencarian & Filter Database -->
+        <!-- Bar Pencarian & Filter Data RA -->
         <div class="form-card tha-toolbar-card">
           <div class="tha-toolbar-row">
             <div class="input-with-icon bg-tinted tha-search-box">
               <input
                 type="text"
                 id="dbSearchInput"
-                placeholder="Cari Nomor RA, judul pekerjaan, peran pengaju (PA Process / Fabrication), atau lokasi..."
+                placeholder="Cari Nomor RA / RP3K, judul pekerjaan, peran pengaju (PA Process / Fabrication), atau lokasi..."
               />
             </div>
             <div class="tha-toolbar-actions">
+              <select id="dbStatusFilterSelect" class="login-select-input" style="width:auto; padding:8px 12px; font-size:12.5px;">
+                <option value="ALL">Semua Status RA</option>
+                <option value="Disetujui">Disetujui</option>
+                <option value="Menunggu Pemeriksaan">Menunggu Pemeriksaan</option>
+                <option value="Perlu Revisi">Perlu Revisi</option>
+              </select>
               <select id="dbAreaFilterSelect" class="login-select-input" style="width:auto; padding:8px 12px; font-size:12.5px;">
                 <option value="ALL">Semua Area ORF (12 Area)</option>
                 <option value="Area Pos 1">Area Pos 1</option>
@@ -5153,19 +5827,19 @@ button, input, textarea, select {
           </div>
         </div>
 
-        <!-- Tabel Utama Database RA yang Disetujui -->
+        <!-- Tabel Utama Data RA -->
         <div class="form-card status-table-card">
           <div class="table-responsive">
             <table class="status-table">
               <thead>
                 <tr>
-                  <th>Nomor RA</th>
+                  <th>Nomor RA &amp; RP3K/PTW</th>
                   <th>Peran Pengaju</th>
                   <th>Jenis Permit &amp; Judul Pekerjaan</th>
                   <th>Fasilitas &amp; Area Spesifik</th>
                   <th>Tanggal &amp; Masa Berlaku</th>
-                  <th>Otorisasi &amp; Reviewer</th>
-                  <th>Unduh &amp; Aksi Database</th>
+                  <th>Status &amp; Reviewer</th>
+                  <th>Unduh &amp; Aksi Data RA</th>
                 </tr>
               </thead>
               <tbody id="databaseTableBody"></tbody>
@@ -5176,9 +5850,8 @@ button, input, textarea, select {
 
       <!-- =====================================================
            HALAMAN 4: RP3K (RENCANA PERTOLONGAN PERTAMA PADA KECELAKAAN)
-           (Lembar Checklist Mandiri — Terpisah dari Sistem RA)
            ===================================================== -->
-            <section class="page-section" id="page-rp3k">
+      <section class="page-section" id="page-rp3k">
         <div class="rp3k-root">
 
           <h1 class="page-title">RP3K — Rencana Pertolongan Pertama Pada Kecelakaan</h1>
@@ -5187,32 +5860,42 @@ button, input, textarea, select {
           <div class="step2-top-banner">
             <div class="step2-top-left">
               <h3>Checklist RP3K — 22 Potensi Keadaan Darurat</h3>
-              <p>Lembar mandiri (terpisah dari Risk Assessment). Centang potensi keadaan darurat dan rencana tindakan pertolongan, lalu unduh sebagai Excel atau PDF.</p>
+              <p>Dapat diisi mandiri atau disinkronkan langsung dari data &amp; bahaya Risk Assessment (RA), lalu diajukan ke PTWC untuk mendapatkan Nomor RA &amp; RP3K atau diunduh sebagai Excel &amp; PDF.</p>
             </div>
-            <div class="tha-counter-badge" id="rp3kSummaryCounter">0 Keadaan Darurat | 0 Tindakan Tercentang</div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-edu-toggle" id="btnSyncRp3kFromRa" style="background:#EFF6FF; color:#0284C7; border-color:#BAE6FD; font-weight:800;">
+                ↻ Sinkronkan Data &amp; Bahaya dari Form RA
+              </button>
+              <div class="tha-counter-badge" id="rp3kSummaryCounter">0 Keadaan Darurat | 0 Tindakan Tercentang</div>
+            </div>
           </div>
 
           <!-- PANEL 1: INFORMASI DOKUMEN -->
           <div class="form-card">
-            <h2 class="section-heading">Informasi Dokumen &amp; Pekerjaan</h2>
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h2 class="section-heading" style="margin-bottom:0;">Informasi Dokumen &amp; Pekerjaan</h2>
+              <span id="rp3kAutoSyncBadge" style="display:none; font-size:11.5px; font-weight:800; color:#0369A1; background:#E0F2FE; border:1px solid #BAE6FD; padding:4px 10px; border-radius:999px;">
+                ✓ Terhubung Otomatis dari Form Risk Assessment
+              </span>
+            </div>
             <div class="registration-grid-2col">
               <div class="field-group">
-                <label class="field-label" for="rp3kPtwNo">PTW No.</label>
+                <label class="field-label" for="rp3kPtwNo">PTW / RP3K No. (Dapat Diisi oleh PTWC)</label>
                 <div class="input-with-icon">
-                  <input type="text" id="rp3kPtwNo" placeholder="Contoh: PTW/PHEWMO/2026/001" />
+                  <input type="text" id="rp3kPtwNo" placeholder="Contoh: PTW/PHEWMO/2026/001 (Atau minta nomor ke PTWC)" />
                 </div>
               </div>
               <div class="field-group">
-                <label class="field-label" for="rp3kJsaNo">JSA / RA No.</label>
+                <label class="field-label" for="rp3kJsaNo">JSA / RA No. (Terhubung dari RA)</label>
                 <div class="input-with-icon">
-                  <input type="text" id="rp3kJsaNo" placeholder="Contoh: RA/PHEWMO/2026/001" />
+                  <input type="text" id="rp3kJsaNo" placeholder="Contoh: RA/PHEWMO/2026/001 (Atau minta nomor ke PTWC)" />
                 </div>
               </div>
             </div>
             <div class="field-group" style="margin-top:12px;">
-              <label class="field-label" for="rp3kSite">Fasilitas / Site</label>
+              <label class="field-label" for="rp3kSite">Fasilitas / Site &amp; Area Lokasi</label>
               <div class="input-with-icon">
-                <input type="text" id="rp3kSite" list="rp3kSiteOptions" placeholder="Contoh: Onshore Receiving Facility" />
+                <input type="text" id="rp3kSite" list="rp3kSiteOptions" placeholder="Contoh: Onshore Receiving Facility — Process Area" />
                 <datalist id="rp3kSiteOptions">
                   <option value="Onshore Receiving Facility"></option>
                 </datalist>
@@ -5228,11 +5911,22 @@ button, input, textarea, select {
 
           <!-- Petunjuk (gaya sama dengan THA) -->
           <div class="tha-top-instruction-box">
-            <strong>Petunjuk Pengisian RP3K:</strong>
-            (1) <strong>Lingkari angka</strong> potensi keadaan darurat (klik judul kartu),
-            (2) <strong>beri tanda centang</strong> pada rekomendasi rencana tindakan pertolongan,
-            (3) tanda <strong>(*)</strong> artinya tinjau kesesuaian tindakan dengan Lembar Data Keselamatan Bahan (LDKB).
+            <span class="guide-icon-badge amber">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Petunjuk Pengisian RP3K:</strong>
+              (1) <strong>Klik judul kartu</strong> untuk melingkari angka keadaan darurat yang sesuai,
+              (2) <strong>centang tindakan pertolongan</strong> yang diperlukan,
+              (3) tanda <strong>(*)</strong> berarti sesuaikan dengan Lembar Data Keselamatan Bahan (LDKB).
+            </div>
           </div>
+
+          <!-- Panel Penyaranan Otomatis RP3K Berdasarkan Bahaya & Dampak yang Terpilih di RA -->
+          <div id="rp3kSmartSuggestionBox"></div>
 
           <!-- Bar Pencarian -->
           <div class="form-card tha-toolbar-card">
@@ -5285,19 +5979,45 @@ button, input, textarea, select {
             </div>
           </div>
 
-          <!-- PANEL DOWNLOAD -->
+          <!-- PANEL DOWNLOAD & PENGAJUAN NOMOR RA + RP3K KE PTWC -->
           <div class="form-card excel-template-card">
             <div class="section-heading-row" style="margin-bottom:10px;">
               <div>
-                <h2 class="section-heading">Unduh Dokumen RP3K (Excel &amp; PDF)</h2>
+                <h2 class="section-heading">Unduh Dokumen RP3K (Excel &amp; PDF) &amp; Pengajuan Nomor ke PTWC</h2>
                 <p class="section-guide-text" style="margin-bottom:0;">
-                  Memakai <code>Template-RP3K.xlsx</code> (sudah tertanam otomatis). Dokumen ini terpisah dari unduhan Risk Assessment.
+                  Opsi cetak/unduh Excel (<code>.xlsx</code>) dan PDF (<code>.pdf</code>) tetap tersedia kapan saja. Anda juga dapat langsung mengirim pengajuan ke <strong>PTWC</strong> untuk meminta <strong>Nomor RA &amp; Nomor RP3K/PTW</strong>.
                 </p>
               </div>
             </div>
             <div class="download-actions-row-2">
-              <button type="button" class="btn-download-excel" id="btnDownloadRp3kExcel"><span>Download RP3K (.xlsx)</span></button>
-              <button type="button" class="btn-download-pdf" id="btnDownloadRp3kPdf"><span>Download RP3K (.pdf)</span></button>
+              <button type="button" class="btn-download-excel" id="btnDownloadRp3kExcel">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download RP3K (.xlsx)</span>
+              </button>
+              <button type="button" class="btn-download-pdf" id="btnDownloadRp3kPdf">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>Download RP3K (.pdf)</span>
+              </button>
+            </div>
+            <div style="margin-top:14px; padding-top:14px; border-top:1px dashed #CBD5E1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+              <div style="font-size:12.5px; color:#334155; font-weight:600;">
+                Butuh Nomor Resmi dari PTWC? Kirim dokumen RA beserta RP3K ini ke antrean <strong>Pengajuan RA &amp; RP3K (POV PTWC)</strong>:
+              </div>
+              <button type="button" class="btn-primary-next" id="btnSubmitRaAndRp3kToPtwc" style="padding:11px 20px; font-size:13.5px;">
+                <span>Ajukan ke PTWC (Minta Nomor RA &amp; RP3K)</span>
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -8987,10 +9707,28 @@ window.PrakarsaNavigation = (function () {
     const subRoleSelect = document.getElementById("loginSubRoleSelect");
     const pwdInp = document.getElementById("loginPassword");
     const errAlert = document.getElementById("loginErrorAlert");
+    const switchNotice = document.getElementById("loginSwitchRoleNotice");
+    const btnCancelRoleSwitch = document.getElementById("btnCancelRoleSwitch");
     const btnTogglePwd = document.getElementById("btnTogglePwd");
     const btnLogout = document.getElementById("btnLogoutAccount");
 
     if (!loginGate || !loginForm) return;
+
+    if (btnCancelRoleSwitch) {
+      btnCancelRoleSwitch.addEventListener("click", () => {
+        // Hanya boleh batal jika memang sudah punya sesi login aktif
+        try {
+          const savedRaw = sessionStorage.getItem(SESSION_AUTH_KEY);
+          if (savedRaw) {
+            loginGate.classList.add("hidden");
+            if (errAlert) errAlert.classList.remove("visible");
+            if (switchNotice) switchNotice.style.display = "none";
+            btnCancelRoleSwitch.style.display = "none";
+            if (pwdInp) pwdInp.value = "";
+          }
+        } catch (e) {}
+      });
+    }
 
     if (roleSelect) {
       populateSubRoleDropdown(roleSelect.value || "pa");
@@ -9071,6 +9809,8 @@ window.PrakarsaNavigation = (function () {
 
         applyLoggedInUserToHeader(loggedAcc);
         loginGate.classList.add("hidden");
+        if (switchNotice) switchNotice.style.display = "none";
+        if (btnCancelRoleSwitch) btnCancelRoleSwitch.style.display = "none";
         if (pwdInp) pwdInp.value = "";
 
         // Jika login sebagai PTWC, langsung arahkan ke menu Pengajuan RA agar mudah memeriksa
@@ -9091,7 +9831,7 @@ window.PrakarsaNavigation = (function () {
       }
     });
 
-    // Tombol Logout / Ganti Akun di Header Kanan Atas
+    // Tombol Logout / Ganti Akun di Header Kanan Atas (Wajib masukkan password lagi)
     if (btnLogout) {
       btnLogout.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -9103,12 +9843,58 @@ window.PrakarsaNavigation = (function () {
         if (profileDropdown) profileDropdown.classList.remove("open");
 
         if (errAlert) errAlert.classList.remove("visible");
+        if (switchNotice) {
+          switchNotice.textContent = "Silakan pilih peran/jabatan baru dan masukkan password untuk masuk kembali.";
+          switchNotice.style.display = "block";
+        }
+        if (btnCancelRoleSwitch) btnCancelRoleSwitch.style.display = "none";
         if (pwdInp) pwdInp.value = "";
 
         loginGate.classList.remove("hidden");
-        if (roleSelect) roleSelect.focus();
+        if (pwdInp) pwdInp.focus();
       });
     }
+  }
+
+  function promptPasswordForRoleSwitch(targetRoleKey, targetSubRole) {
+    const loginGate = document.getElementById("loginOverlayGate");
+    const roleSelect = document.getElementById("loginRoleSelect");
+    const pwdInp = document.getElementById("loginPassword");
+    const errAlert = document.getElementById("loginErrorAlert");
+    const switchNotice = document.getElementById("loginSwitchRoleNotice");
+    const btnCancelRoleSwitch = document.getElementById("btnCancelRoleSwitch");
+
+    if (!loginGate) return;
+
+    if (roleSelect && ROLE_ACCOUNTS[targetRoleKey]) {
+      roleSelect.value = targetRoleKey;
+      populateSubRoleDropdown(targetRoleKey, targetSubRole);
+    }
+
+    const previewAcc = buildAccountInstance(targetRoleKey, targetSubRole);
+    if (switchNotice) {
+      switchNotice.innerHTML =
+        "Konfirmasi Ganti Jabatan / POV ke <strong>" +
+        previewAcc.displayName +
+        " (" +
+        previewAcc.roleCode +
+        ")</strong> — wajib memasukkan password kembali.";
+      switchNotice.style.display = "block";
+    }
+    if (btnCancelRoleSwitch) {
+      btnCancelRoleSwitch.style.display = "inline-block";
+    }
+    if (errAlert) {
+      errAlert.classList.remove("visible");
+    }
+    if (pwdInp) {
+      pwdInp.value = "";
+    }
+
+    loginGate.classList.remove("hidden");
+    setTimeout(() => {
+      if (pwdInp) pwdInp.focus();
+    }, 60);
   }
 
   function navigateTo(pageKey) {
@@ -9129,6 +9915,10 @@ window.PrakarsaNavigation = (function () {
         section.classList.remove("active");
       }
     });
+
+    if (pageKey === "rp3k" && window.PrakarsaRp3k && typeof window.PrakarsaRp3k.onPageOpened === "function") {
+      window.PrakarsaRp3k.onPageOpened();
+    }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -9159,6 +9949,19 @@ window.PrakarsaNavigation = (function () {
             window.PrakarsaApp.startNewBlankRA();
           }
           navigateTo("ra");
+        }
+      });
+    }
+
+    const btnStartRP3KFromHome = document.getElementById("btnStartRP3KFromHome");
+    if (btnStartRP3KFromHome) {
+      btnStartRP3KFromHome.addEventListener("click", () => {
+        navigateTo("rp3k");
+      });
+      btnStartRP3KFromHome.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          navigateTo("rp3k");
         }
       });
     }
@@ -9198,31 +10001,25 @@ window.PrakarsaNavigation = (function () {
 
       const roleOptions = profileDropdown.querySelectorAll(".role-option");
       roleOptions.forEach((option) => {
-        option.addEventListener("click", () => {
+        option.addEventListener("click", (e) => {
+          e.stopPropagation();
           const roleKey = option.getAttribute("data-rolekey");
           const subRole = option.getAttribute("data-subrole") || "";
           if (!ROLE_ACCOUNTS[roleKey]) return;
 
-          const nextAcc = buildAccountInstance(roleKey, subRole);
-          try {
-            sessionStorage.setItem(
-              SESSION_AUTH_KEY,
-              JSON.stringify({ roleKey: nextAcc.roleKey, subRole: nextAcc.subRole })
-            );
-          } catch (err) {}
-
-          applyLoggedInUserToHeader(nextAcc);
           profileDropdown.classList.remove("open");
 
-          if (nextAcc.roleKey === "ptwc") {
-            navigateTo("pengajuan");
+          // Jika memilih peran/sub-peran yang sama persis dengan yang sedang aktif, tidak perlu ganti
+          if (
+            currentAccount &&
+            currentAccount.roleKey === roleKey &&
+            (!subRole || currentAccount.subRole === subRole)
+          ) {
+            return;
           }
 
-          if (window.PrakarsaApp && window.PrakarsaApp.showToast) {
-            window.PrakarsaApp.showToast(
-              "Peran aktif: " + nextAcc.displayName + " (" + nextAcc.roleCode + ")"
-            );
-          }
+          // Wajib memasukkan password lagi setiap ganti role / jabatan / POV
+          promptPasswordForRoleSwitch(roleKey, subRole);
         });
       });
     }
@@ -9268,6 +10065,7 @@ window.PrakarsaApp = (function () {
   let selectedArea = "";
   let currentStatusFilter = "ALL";
   let currentPengajuanFilter = "ALL";
+  let currentDbStatusFilter = "ALL";
   let currentDbAreaFilter = "ALL";
   let currentDbPermitFilter = "ALL";
   let currentDbSearchQuery = "";
@@ -9364,6 +10162,10 @@ window.PrakarsaApp = (function () {
     if (pill1) pill1.classList.toggle("active", stepNum === 1);
     if (pill2) pill2.classList.toggle("active", stepNum === 2);
     if (pill3) pill3.classList.toggle("active", stepNum === 3);
+
+    if (stepNum === 3) {
+      renderTHACategories();
+    }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -9574,11 +10376,20 @@ window.PrakarsaApp = (function () {
     const guidesMap = (window.PRAKARSA_DATA && window.PRAKARSA_DATA.specificLocationGuides) || {};
     const info = selectedArea && guidesMap[selectedArea] ? guidesMap[selectedArea] : null;
 
+    const locSvg = `
+      <span class="guide-icon-badge blue">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+      </span>
+    `;
+
     if (guideBox) {
       if (info) {
-        guideBox.innerHTML = `<strong>Panduan Lokasi Spesifik (${selectedArea}):</strong> ${info.guide}`;
+        guideBox.innerHTML = `${locSvg}<div><strong>Panduan Lokasi (${selectedArea}):</strong> ${info.guide}</div>`;
       } else {
-        guideBox.innerHTML = `Panduan Lokasi Spesifik: Pilih salah satu <strong>Area Pekerjaan</strong> di atas, lalu tuliskan detail titik/unit/ruangan kerja secara spesifik, padat, dan jelas.`;
+        guideBox.innerHTML = `${locSvg}<div><strong>Panduan Lokasi Spesifik:</strong> Pilih <strong>Area Pekerjaan</strong> di atas, lalu tuliskan titik atau unit kerja secara spesifik (contoh: <em>Unit TGRI / Bay 2 Workshop</em>).</div>`;
       }
     }
 
@@ -9688,71 +10499,123 @@ window.PrakarsaApp = (function () {
     });
   }
 
+  const DEFAULT_THREE_TEAM_ROLES = [
+    { name: "", role: "Risk Assessment Facilitator", placeholder: "Masukkan nama Risk Assessment Facilitator" },
+    { name: "", role: "AA", placeholder: "Masukkan nama Area Authority (AA)" },
+    { name: "", role: "PA", placeholder: "Masukkan nama Performing Authority (PA)" }
+  ];
+
+  function createTeamMemberRowElement(memberObj, indexNum, container) {
+    const m = memberObj || { name: "", role: "", signFile: "", signDataUrl: "" };
+    const normRole =
+      m.role === "RAF" || m.role === "Risk Assessment Facilitator"
+        ? "Risk Assessment Facilitator"
+        : m.role || "";
+    const placeholderText =
+      m.placeholder ||
+      (normRole === "Risk Assessment Facilitator"
+        ? "Masukkan nama Risk Assessment Facilitator"
+        : normRole === "AA"
+        ? "Masukkan nama Area Authority (AA)"
+        : normRole === "PA"
+        ? "Masukkan nama Performing Authority (PA)"
+        : "Masukkan nama anggota tim kaji risiko");
+
+    const row = document.createElement("div");
+    row.className = "person-grid-3col team-member-row";
+    row.innerHTML = `
+      <div class="field-group">
+        <label class="field-label">Nama Tim #${indexNum} <span class="required-star">*</span></label>
+        <div class="input-with-icon">
+          <span class="input-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <input type="text" name="teamName[]" value="${(m.name || "").replace(/"/g, "&quot;")}" placeholder="${placeholderText}" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Jabatan <span class="required-star">*</span></label>
+        <div class="input-with-icon select-with-icon">
+          <span class="input-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <line x1="7" y1="9" x2="17" y2="9"></line>
+              <line x1="7" y1="14" x2="13" y2="14"></line>
+            </svg>
+          </span>
+          <select name="teamRole[]" class="role-select-dropdown">
+            <option value="" disabled ${!normRole ? "selected" : ""}>Pilih jabatan tim kaji risiko</option>
+            <option value="Risk Assessment Facilitator" ${normRole === "Risk Assessment Facilitator" ? "selected" : ""}>Risk Assessment Facilitator</option>
+            <option value="AA" ${normRole === "AA" ? "selected" : ""}>Area Authority (AA)</option>
+            <option value="PA" ${normRole === "PA" ? "selected" : ""}>Performing Authority (PA)</option>
+            <option value="Member" ${normRole === "Member" ? "selected" : ""}>Member</option>
+            <option value="SC" ${normRole === "SC" ? "selected" : ""}>Site Controller (SC)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Tanda Tangan <span class="optional-tag">(Opsional)</span></label>
+        <div class="team-sign-action-row">
+          <label class="input-with-icon file-signature-box">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+              </svg>
+            </span>
+            <span class="signature-placeholder ${m.signDataUrl || m.signFile ? "has-file" : ""}">${
+              m.signFile ? "Terunggah: " + m.signFile : "Unggah soft file tanda tangan (opsional)"
+            }</span>
+            <input type="file" name="teamSign[]" accept="image/*,.pdf" class="hidden-file-input signature-file-input" />
+          </label>
+          <button type="button" class="btn-remove-team-member" title="Hapus personil ini">Hapus</button>
+        </div>
+      </div>
+    `;
+
+    const fileInp = row.querySelector(".hidden-file-input");
+    if (fileInp && m.signDataUrl) {
+      fileInp._signDataUrl = m.signDataUrl;
+      fileInp._signFileName = m.signFile || "TTD.png";
+    }
+    bindSignatureInputs(row);
+    bindRemoveTeamMemberButton(row, container);
+    return row;
+  }
+
+  function renderTeamMembersList(membersArray) {
+    const container = document.getElementById("teamMembersContainer");
+    if (!container) return;
+    container.innerHTML = "";
+    const list =
+      Array.isArray(membersArray) && membersArray.length > 0
+        ? membersArray
+        : DEFAULT_THREE_TEAM_ROLES;
+    list.forEach((m, idx) => {
+      container.appendChild(createTeamMemberRowElement(m, idx + 1, container));
+    });
+  }
+
   function initTeamMembersHandler() {
     const btnAdd = document.getElementById("btnAddTeamMember");
     const container = document.getElementById("teamMembersContainer");
     if (!btnAdd || !container) return;
 
-    container.querySelectorAll(".team-member-row").forEach((existingRow) => {
-      bindRemoveTeamMemberButton(existingRow, container);
-    });
+    const existingRows = container.querySelectorAll(".team-member-row");
+    if (existingRows.length < 3) {
+      renderTeamMembersList(DEFAULT_THREE_TEAM_ROLES);
+    } else {
+      existingRows.forEach((existingRow) => {
+        bindRemoveTeamMemberButton(existingRow, container);
+      });
+    }
 
     btnAdd.addEventListener("click", () => {
-      const row = document.createElement("div");
-      row.className = "person-grid-3col team-member-row";
-      row.innerHTML = `
-        <div class="field-group">
-          <label class="field-label">Nama Tim <span class="required-star">*</span></label>
-          <div class="input-with-icon">
-            <span class="input-icon">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <line x1="8" y1="13" x2="16" y2="13"></line>
-                <line x1="8" y1="17" x2="13" y2="17"></line>
-              </svg>
-            </span>
-            <input type="text" name="teamName[]" placeholder="Masukkan nama anggota tim kaji risiko" />
-          </div>
-        </div>
-        <div class="field-group">
-          <label class="field-label">Jabatan <span class="required-star">*</span></label>
-          <div class="input-with-icon select-with-icon">
-            <span class="input-icon">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <line x1="7" y1="9" x2="17" y2="9"></line>
-                <line x1="7" y1="14" x2="13" y2="14"></line>
-              </svg>
-            </span>
-            <select name="teamRole[]" class="role-select-dropdown">
-              <option value="" disabled selected>Pilih jabatan tim kaji risiko</option>
-              <option value="Risk Assessment Facilitator">Risk Assessment Facilitator</option>
-              <option value="AA">AA (Area Authority)</option>
-              <option value="PA">PA (Performing Authority)</option>
-              <option value="Member">Member</option>
-              <option value="SC">SC (Site Controller)</option>
-            </select>
-          </div>
-        </div>
-        <div class="field-group">
-          <label class="field-label">Tanda Tangan <span class="optional-tag">(Opsional)</span></label>
-          <div class="team-sign-action-row">
-            <label class="input-with-icon file-signature-box">
-              <span class="input-icon">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
-                </svg>
-              </span>
-              <span class="signature-placeholder">Unggah soft file tanda tangan (opsional)</span>
-              <input type="file" name="teamSign[]" accept="image/*,.pdf" class="hidden-file-input" />
-            </label>
-            <button type="button" class="btn-remove-team-member" title="Hapus personil ini">Hapus</button>
-          </div>
-        </div>
-      `;
+      const nextNum = container.querySelectorAll(".team-member-row").length + 1;
+      const row = createTeamMemberRowElement({ name: "", role: "Member" }, nextNum, container);
       container.appendChild(row);
-      bindSignatureInputs(row);
-      bindRemoveTeamMemberButton(row, container);
       showToast("Baris anggota Tim Kaji Risiko berhasil ditambahkan.");
     });
   }
@@ -10023,10 +10886,13 @@ window.PrakarsaApp = (function () {
       hazardText.includes(hw)
     );
 
+    const warnSvg = `<span class="guide-icon-badge red"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>`;
+    const bulbSvg = `<span class="guide-icon-badge blue"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg></span>`;
+
     if (matchedApdPhrase && !alreadyHasHazardSource) {
       hazardMode = "correction";
       hazardHeader =
-        "Koreksi Penulisan Bahaya: Ketiadaan APD bukan sumber bahaya. Pilih referensi potensi bahaya lengkap sesuai pekerjaan Anda (klik untuk gunakan atau ketik sendiri):";
+        `${warnSvg}<span><strong>Koreksi Bahaya:</strong> Ketiadaan APD bukan sumber bahaya. Pilih referensi sumber bahaya berikut (atau ketik sendiri):</span>`;
       dict.forEach((cluster) => {
         const cScore = getClusterContextScore(cluster);
         if (cScore > 0) {
@@ -10041,7 +10907,7 @@ window.PrakarsaApp = (function () {
     } else if (matchedWrongWord && !alreadyHasHazardSource) {
       hazardMode = "correction";
       stepData._lastWrongTrigger = matchedWrongWord;
-      hazardHeader = `Koreksi Penulisan Bahaya: Kata "${matchedWrongWord}" merupakan dampak/kejadian. Berdasarkan konteks pekerjaan Anda, pilih potensi bahaya lengkap berikut (klik untuk gunakan atau ketik sendiri):`;
+      hazardHeader = `${warnSvg}<span><strong>Koreksi Bahaya:</strong> Kata "${matchedWrongWord}" adalah dampak. Pilih kalimat sumber bahaya berikut (atau ketik sendiri):</span>`;
 
       dict.forEach((cluster) => {
         const hasWrongMatch = cluster.wrongInHazard.some((w) => hazardText.includes(w));
@@ -10088,7 +10954,7 @@ window.PrakarsaApp = (function () {
       if (candidatePairs.length > 0) {
         hazardMode = "suggestion";
         hazardHeader =
-          "Referensi Potensi Bahaya Sesuai Konteks Pekerjaan (Klik untuk gunakan atau ketik sendiri):";
+          `${bulbSvg}<span><strong>Saran Potensi Bahaya</strong> (Klik untuk memilih atau ketik sendiri):</span>`;
       }
     }
 
@@ -10204,7 +11070,7 @@ window.PrakarsaApp = (function () {
     if (typedHazardInImpact) {
       impactMode = "correction";
       impactHeader =
-        "Koreksi Penulisan Dampak: Kalimat tersebut merupakan potensi bahaya, bukan dampak/akibat. Pilih dampak utama & relevan berikut (klik untuk gunakan atau ketik sendiri):";
+        `${warnSvg}<span><strong>Koreksi Dampak:</strong> Kalimat tersebut adalah sumber bahaya. Pilih dampak/akibat bagi pekerja berikut:</span>`;
       if (rankedImpacts.length === 0) {
         rankedImpacts = [
           "Terbakar / terjadi kebakaran di area kerja (kerusakan peralatan & luka bakar)",
@@ -10218,7 +11084,7 @@ window.PrakarsaApp = (function () {
     ) {
       impactMode = "suggestion";
       impactHeader =
-        "Referensi Dampak Utama & Relevan Sesuai Bahaya di Atas (Klik untuk gunakan atau ketik sendiri):";
+        `${bulbSvg}<span><strong>Saran Dampak Utama</strong> sesuai bahaya di atas (Klik untuk memilih):</span>`;
     }
 
     if (impactMode !== "none" && rankedImpacts.length > 0) {
@@ -10308,7 +11174,15 @@ window.PrakarsaApp = (function () {
 
     controlBox.className = "k3-smart-box step-control-smart-box visible is-suggestion";
     controlBox.innerHTML = `
-      <span class="k3-smart-header">Referensi Tindakan Pengendalian Sesuai Bahaya &amp; Dampak (Klik untuk gunakan/tambahkan atau ketik sendiri):</span>
+      <span class="k3-smart-header">
+        <span class="guide-icon-badge blue">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5L4.5 5.8v5.7c0 5.25 3.2 9.85 7.5 11.5 4.3-1.65 7.5-6.25 7.5-11.5V5.8L12 2.5z"></path>
+            <path d="M9 12.2l2.1 2.1 4.2-4.2"></path>
+          </svg>
+        </span>
+        <span><strong>Saran Tindakan Pengendalian</strong> sesuai Bahaya &amp; Dampak (Klik untuk menambahkan):</span>
+      </span>
       <div class="k3-chips-row">
         ${topControls
           .map((ctrl, idx) => {
@@ -11097,7 +11971,331 @@ window.PrakarsaApp = (function () {
 
   // =========================================================
   // BAGIAN TAHAP 3: TASK HAZARD ASSESSMENT (THA) — 28 KATEGORI
+  // + PENYARANAN OTOMATIS YANG SELEKTIF & PALING SESUAI DENGAN RA
   // =========================================================
+  function computeSmartTHASuggestions() {
+    const jobDescEl = document.getElementById("jobDescription");
+    const jobDescText = (jobDescEl ? jobDescEl.value : "").trim().toLowerCase();
+
+    const hazardImpactText = hazardSteps
+      .map((s) => `${s.hazard || ""} ${s.impact || ""}`)
+      .join(" ")
+      .trim()
+      .toLowerCase();
+
+    const stepAndCtrlText = hazardSteps
+      .map((s) => {
+        const ctrlTxt = Array.isArray(s.controls) ? s.controls.map((c) => c.text || "").join(" ") : "";
+        return `${s.stepDescription || ""} ${ctrlTxt}`;
+      })
+      .join(" ")
+      .trim()
+      .toLowerCase();
+
+    const fullText = `${hazardImpactText} ${stepAndCtrlText} ${jobDescText}`.trim();
+    if (!fullText && !selectedCategory) {
+      return [];
+    }
+
+    // Hitung skor kecocokan spesifik berdasarkan kata kunci yang benar-benar tertulis di Bahaya/Dampak/Langkah RA
+    function scoreKeywords(keywords, permitBonusCat) {
+      let score = 0;
+      if (permitBonusCat && selectedCategory === permitBonusCat && fullText.length > 0) {
+        score += 8;
+      }
+      keywords.forEach((kw) => {
+        if (hazardImpactText.includes(kw)) {
+          score += 14;
+        } else if (stepAndCtrlText.includes(kw) || jobDescText.includes(kw)) {
+          score += 7;
+        }
+      });
+      return score;
+    }
+
+    const rules = [
+      {
+        id: "tha_ignition",
+        reason: "Sesuai bahaya sumber nyala api / percikan las / gerinda / kebakaran di RA",
+        score: () =>
+          scoreKeywords(
+            ["las", "welding", "gerinda", "grinding", "percikan api", "bunga api", "spark", "kebakaran", "ledakan", "mudah terbakar", "torch", "cutting"],
+            "hotwork"
+          ),
+        defaultItems: [0, 1, 3, 4, 5, 7]
+      },
+      {
+        id: "tha_panas_dingin",
+        reason: "Sesuai bahaya permukaan panas, suhu ekstrem, atau luka bakar di RA",
+        score: () =>
+          scoreKeywords(["permukaan panas", "luka bakar", "melepuh", "slag", "bara", "uap panas", "steam", "suhu tinggi", "cryogenic", "auto-refrigeration"]),
+        defaultItems: [0, 1, 4]
+      },
+      {
+        id: "tha_perkakas",
+        reason: "Sesuai penggunaan perkakas tangan / mekanik (hand tools & power tools) di RA",
+        score: () =>
+          scoreKeywords(["perkakas", "hand tool", "power tool", "kunci pas", "kunci ring", "kunci torsi", "palu", "obeng", "gerinda", "mesin bor", "alat potong", "meleset"]),
+        defaultItems: [0, 1, 2, 3, 5]
+      },
+      {
+        id: "tha_bergetar",
+        reason: "Sesuai bahaya getaran mekanis dari alat gerinda / mesin potong / bor di RA",
+        score: () =>
+          scoreKeywords(["getaran", "bergetar", "vibrasi", "kesemutan", "kebas", "havs", "jackhammer", "chipping"]),
+        defaultItems: [0, 1, 2, 3]
+      },
+      {
+        id: "tha_kebisingan",
+        reason: "Sesuai bahaya paparan kebisingan tinggi (bising mesin/gerinda/kompresor) di RA",
+        score: () =>
+          scoreKeywords(["kebisingan", "bising", "suara keras", "berdenging", "pendengaran", "earplug", "earmuff", "85 dba"]),
+        defaultItems: [0, 1, 4]
+      },
+      {
+        id: "tha_listrik_portable",
+        reason: "Sesuai bahaya penggunaan peralatan listrik portabel / kabel power di RA",
+        score: () =>
+          scoreKeywords(["listrik portabel", "kabel listrik", "kabel terkelupas", "tersengat listrik", "kesetrum", "sengatan listrik", "mesin las listrik", "gerinda listrik", "elcb"]),
+        defaultItems: [0, 1, 2]
+      },
+      {
+        id: "tha_voltase_tinggi",
+        reason: "Sesuai bahaya tegangan/voltase tinggi, panel listrik, atau trafo di RA",
+        score: () =>
+          scoreKeywords(["tegangan tinggi", "voltase tinggi", "panel listrik", "switchgear", "trafo", "gardu", "mcc", "arc flash", "busbar"]),
+        defaultItems: [0, 1, 2, 4]
+      },
+      {
+        id: "tha_bertekanan",
+        reason: "Sesuai bahaya pembukaan pipa/flange/bejana bertekanan & isolasi LOTO di RA",
+        score: () =>
+          scoreKeywords(
+            ["bertekanan", "tekanan tinggi", "sisa tekanan", "semburan", "flange", "depressur", "loto", "blinding", "vessel", "separator", "hydrotest"],
+            "breaking"
+          ),
+        defaultItems: [0, 1, 2, 4, 5]
+      },
+      {
+        id: "tha_material_berbahaya",
+        reason: "Sesuai bahaya paparan gas H2S, uap hidrokarbon, atau bahan kimia B3 di RA",
+        score: () =>
+          scoreKeywords(["h2s", "gas beracun", "uap gas", "hidrokarbon", "bahan kimia", "cairan kimia", "b3", "glikol", "glycol", "teg", "solvent", "thinner", "korosif", "msds", "ldkb"]),
+        defaultItems: [0, 1, 2, 3]
+      },
+      {
+        id: "tha_potensi_tumpahan",
+        reason: "Sesuai bahaya tumpahan/ceceran kondensat, oli, atau fluida kimia di RA",
+        score: () =>
+          scoreKeywords(["tumpahan", "ceceran", "tumpah", "rembesan", "kebocoran fluida", "drip pan", "spill kit", "secondary containment", "kondensat"]),
+        defaultItems: [0, 1, 2, 3]
+      },
+      {
+        id: "tha_ketinggian",
+        reason: "Sesuai bahaya bekerja di ketinggian, perancah (scaffolding), atau tangga di RA",
+        score: () =>
+          scoreKeywords(["ketinggian", "scaffolding", "perancah", "tangga", "jatuh dari ketinggian", "body harness", "lanyard", "anchor", "tie-off", "atap"]),
+        defaultItems: [0, 1, 3, 4, 6, 7, 8]
+      },
+      {
+        id: "tha_benda_jatuh",
+        reason: "Sesuai bahaya benda/material terjatuh dari atas (dropped object) di RA",
+        score: () =>
+          scoreKeywords(["benda jatuh", "drop object", "kejatuhan", "tertimpa", "tertiban", "material jatuh"]),
+        defaultItems: [0, 1, 2]
+      },
+      {
+        id: "tha_alat_angkat",
+        reason: "Sesuai bahaya operasi pengangkatan mekanis (crane, hoist, sling, forklift) di RA",
+        score: () =>
+          scoreKeywords(["alat angkat", "lifting", "crane", "hoist", "chain block", "sling", "shackle", "webbing", "rigging", "lift plan"]),
+        defaultItems: [0, 1, 2]
+      },
+      {
+        id: "tha_manual_handling",
+        reason: "Sesuai bahaya pengangkatan beban manual, postur kerja ergonomi, atau titik jepit di RA",
+        score: () =>
+          scoreKeywords(["manual handling", "angkat manual", "pengangkatan manual", "beban berat", "ergonomi", "postur", "membungkuk", "nyeri pinggang", "keseleo", "terkilir", "titik jepit", "pinch point", "terjepit"]),
+        defaultItems: [0, 1, 2, 3, 4]
+      },
+      {
+        id: "tha_obyek_bergerak",
+        reason: "Sesuai bahaya bagian mesin berputar/bergerak atau line of fire di RA",
+        score: () =>
+          scoreKeywords(["berputar", "mesin bergerak", "obyek bergerak", "line of fire", "pulley", "belt", "shaft"]),
+        defaultItems: [0, 1, 3, 4]
+      },
+      {
+        id: "tha_mobile",
+        reason: "Sesuai bahaya manuver kendaraan angkut, truk, forklift, atau alat berat di RA",
+        score: () =>
+          scoreKeywords(["manuver kendaraan", "kendaraan angkut", "alat berat", "truk", "forklift", "blind spot", "mundur", "tertabrak", "terserempet", "wheel chock"]),
+        defaultItems: [0, 1, 4]
+      },
+      {
+        id: "tha_ruang_terbatas",
+        reason: "Sesuai bahaya masuk ruang terbatas (confined space / tangki / vessel) di RA",
+        score: () =>
+          scoreKeywords(["ruang terbatas", "confined space", "dalam tangki", "dalam vessel", "manhole", "kekurangan oksigen", "pengap", "hole watcher"]),
+        defaultItems: [0, 1, 2, 3, 6, 7, 10, 11]
+      },
+      {
+        id: "tha_penggalian",
+        reason: "Sesuai bahaya pekerjaan penggalian tanah / parit bawah tanah di RA",
+        score: () =>
+          scoreKeywords(["penggalian", "galian", "gali tanah", "parit", "trench", "longsor", "kabel bawah tanah", "pipa bawah tanah"]),
+        defaultItems: [0, 1, 2, 3, 4, 8, 10, 11]
+      },
+      {
+        id: "tha_radiasi",
+        reason: "Sesuai bahaya paparan radiasi (Radiography NDT / Sinar Gamma / X-Ray) di RA",
+        score: () =>
+          scoreKeywords(["radiasi", "radiografi", "radiography", "ndt", "sinar gamma", "gamma ray", "x-ray", "sinar x", "isotop", "norm"]),
+        defaultItems: [0, 1, 2]
+      },
+      {
+        id: "tha_terpeleset",
+        reason: "Sesuai bahaya permukaan licin, terpeleset, atau tersandung kabel/material di RA",
+        score: () =>
+          scoreKeywords(["terpeleset", "tersandung", "lantai licin", "pijakan licin", "kabel melintang", "permukaan tidak rata"]),
+        defaultItems: [0, 2, 3]
+      },
+      {
+        id: "tha_cuaca",
+        reason: "Sesuai bahaya cuaca panas terik (dehidrasi), hujan deras, atau petir di RA",
+        score: () =>
+          scoreKeywords(["panas terik", "dehidrasi", "heat stress", "cuaca buruk", "hujan deras", "petir", "angin kencang"]),
+        defaultItems: [0, 2, 4]
+      },
+      {
+        id: "tha_pencahayaan",
+        reason: "Sesuai bahaya area kerja remang / kurang pencahayaan / kerja malam di RA",
+        score: () =>
+          scoreKeywords(["kurang pencahayaan", "pencahayaan kurang", "remang", "gelap", "malam hari", "jarak pandang"]),
+        defaultItems: [0, 1]
+      }
+    ];
+
+    const cats = window.PRAKARSA_DATA.thaCategories || [];
+    const scored = [];
+
+    rules.forEach((rule) => {
+      const sc = rule.score();
+      if (sc >= 12) {
+        const catObj = cats.find((c) => c.id === rule.id);
+        if (catObj) {
+          scored.push({
+            id: catObj.id,
+            title: catObj.title,
+            reason: rule.reason,
+            score: sc,
+            defaultItems: rule.defaultItems.filter((idx) => idx < catObj.items.length)
+          });
+        }
+      }
+    });
+
+    // Urutkan dari yang paling sesuai dengan bahaya RA dan batasi maksimal 5 kategori terbaik
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 5);
+  }
+
+  function applySingleTHASuggestion(sug) {
+    ensureTHAStateInitialized();
+    const st = thaState[sug.id];
+    if (!st) return;
+    st.checked = true;
+    sug.defaultItems.forEach((idx) => {
+      if (idx >= 0 && idx < st.items.length) {
+        st.items[idx] = true;
+      }
+    });
+  }
+
+  function renderTHASmartSuggestions(suggestionsList) {
+    const box = document.getElementById("thaSmartSuggestionBox");
+    if (!box) return;
+
+    const suggestions = suggestionsList || computeSmartTHASuggestions();
+    if (!suggestions || suggestions.length === 0) {
+      box.innerHTML = "";
+      return;
+    }
+
+    const unappliedCount = suggestions.filter((s) => {
+      const st = thaState[s.id];
+      return !st || (!st.checked && !st.items.some(Boolean));
+    }).length;
+
+    const chipsHTML = suggestions
+      .map((s) => {
+        const st = thaState[s.id];
+        const isApplied = Boolean(st && (st.checked || st.items.some(Boolean)));
+        return `
+          <button
+            type="button"
+            class="btn-suggestion-chip ${isApplied ? "chip-applied" : ""}"
+            data-sug-id="${s.id}"
+            title="${s.reason} — Klik untuk ${isApplied ? "melihat / menerapkan poin saran" : "menerapkan otomatis"}"
+          >
+            <span class="chip-check-dot">${isApplied ? "✓" : "+"}</span>
+            <span>${s.title}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    box.innerHTML = `
+      <div class="smart-suggestion-panel">
+        <div class="smart-suggestion-top">
+          <div class="smart-suggestion-title-group">
+            <div class="smart-suggestion-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5L4.5 5.8v5.7c0 5.25 3.2 9.85 7.5 11.5 4.3-1.65 7.5-6.25 7.5-11.5V5.8L12 2.5z"></path>
+                <path d="M9 12.2l2.1 2.1 4.2-4.2"></path>
+              </svg>
+            </div>
+            <div class="smart-suggestion-text">
+              <h4>Rekomendasi THA Paling Sesuai dengan Bahaya RA Anda (${suggestions.length} Kategori)</h4>
+              <p>
+                Disaring khusus dari bahaya &amp; dampak yang Anda isi di Tahap 2. Klik kategori di bawah atau tombol <strong>Terapkan Semua</strong>:
+              </p>
+            </div>
+          </div>
+          <button type="button" class="btn-apply-all-suggestions" id="btnApplyAllTHASuggestions">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>${unappliedCount > 0 ? `Terapkan Semua (${suggestions.length} Kategori)` : "Semua Saran Telah Tercentang"}</span>
+          </button>
+        </div>
+        <div class="smart-suggestion-chips">
+          ${chipsHTML}
+        </div>
+      </div>
+    `;
+
+    const btnApplyAll = box.querySelector("#btnApplyAllTHASuggestions");
+    if (btnApplyAll) {
+      btnApplyAll.addEventListener("click", () => {
+        suggestions.forEach((sug) => applySingleTHASuggestion(sug));
+        renderTHACategories();
+        showToast(`${suggestions.length} kategori THA yang disarankan berhasil diterapkan otomatis!`);
+      });
+    }
+
+    box.querySelectorAll(".btn-suggestion-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const sugId = chip.getAttribute("data-sug-id");
+        const found = suggestions.find((s) => s.id === sugId);
+        if (!found) return;
+        applySingleTHASuggestion(found);
+        renderTHACategories();
+        showToast(`Saran THA "${found.title}" (${found.reason}) berhasil diterapkan.`);
+      });
+    });
+  }
+
   function ensureTHAStateInitialized() {
     const cats = window.PRAKARSA_DATA.thaCategories || [];
     cats.forEach((cat) => {
@@ -11131,6 +12329,14 @@ window.PrakarsaApp = (function () {
 
   function renderTHACategories() {
     ensureTHAStateInitialized();
+    const suggestions = computeSmartTHASuggestions();
+    const suggestedIdsMap = {};
+    suggestions.forEach((s) => {
+      suggestedIdsMap[s.id] = s;
+    });
+
+    renderTHASmartSuggestions(suggestions);
+
     const grid = document.getElementById("thaCategoriesGrid");
     if (!grid) return;
 
@@ -11164,9 +12370,10 @@ window.PrakarsaApp = (function () {
       const st = thaState[cat.id];
       const checkedCount = st.items.filter(Boolean).length;
       const isCatActive = st.checked || checkedCount > 0;
+      const sugInfo = suggestedIdsMap[cat.id] || null;
 
       const card = document.createElement("div");
-      card.className = `tha-category-card ${isCatActive ? "active-tha-cat" : ""}`;
+      card.className = `tha-category-card ${isCatActive ? "active-tha-cat" : ""} ${sugInfo ? "recommended-cat" : ""}`;
 
       const itemsHTML = cat.items
         .map((itemText, idx) => {
@@ -11196,6 +12403,7 @@ window.PrakarsaApp = (function () {
               ${isCatActive ? "checked" : ""}
             />
             <span class="tha-cat-title">${cat.title}</span>
+            ${sugInfo ? `<span class="tha-rec-badge" title="${sugInfo.reason}">★ Disarankan</span>` : ""}
           </div>
           <span class="tha-cat-count-pill">${checkedCount}/${cat.items.length}</span>
         </div>
@@ -11368,20 +12576,22 @@ window.PrakarsaApp = (function () {
 
     for (let i = 1; i <= 6; i++) {
       const item = teamData[i - 1] || { name: "", role: "", signImg: "" };
+      const shortRoleCode =
+        item.role === "Risk Assessment Facilitator" ? "RAF" : item.role || "";
       let signData = item.signImg || "";
       if (!signData && currentAuthorizations) {
-        if (item.role === "PA" && currentAuthorizations.pa && currentAuthorizations.pa.ttdDataUrl) {
+        if (shortRoleCode === "PA" && currentAuthorizations.pa && currentAuthorizations.pa.ttdDataUrl) {
           signData = currentAuthorizations.pa.ttdDataUrl;
-        } else if (item.role === "AA" && currentAuthorizations.aa && currentAuthorizations.aa.ttdDataUrl) {
+        } else if (shortRoleCode === "AA" && currentAuthorizations.aa && currentAuthorizations.aa.ttdDataUrl) {
           signData = currentAuthorizations.aa.ttdDataUrl;
-        } else if (item.role === "RAF" && currentAuthorizations.raf && currentAuthorizations.raf.ttdDataUrl) {
+        } else if (shortRoleCode === "RAF" && currentAuthorizations.raf && currentAuthorizations.raf.ttdDataUrl) {
           signData = currentAuthorizations.raf.ttdDataUrl;
         }
       }
       tagMap["TIM_NAMA_" + i] = item.name;
-      tagMap["TIM_JABATAN_" + i] = item.role;
+      tagMap["TIM_JABATAN_" + i] = shortRoleCode;
       tagMap["TIM_TTD_IMG_" + i] = signData;
-      tagMap["TIM_TTD_LBL_" + i] = item.role ? `DIGI-SIGN ${item.role}` : "VERIFIED";
+      tagMap["TIM_TTD_LBL_" + i] = shortRoleCode ? `DIGI-SIGN ${shortRoleCode}` : "VERIFIED";
     }
 
     // Fungsi penentu kode Style (warna background cell di Excel) sesuai Matriks Risiko 5x5:
@@ -12289,13 +13499,17 @@ window.PrakarsaApp = (function () {
       btnResendBottom.style.display = activeEditingRaNo && isReviewer ? "inline-flex" : "none";
     }
     if (btnFinishLabel) {
-      btnFinishLabel.textContent = isReviewer && activeEditingRaNo ? "Simpan & Selesaikan Review" : "Ajukan Ke PTWC";
+      btnFinishLabel.textContent =
+        isReviewer && activeEditingRaNo
+          ? "Simpan & Selesaikan Review"
+          : "Ajukan ke PTWC (Minta Nomor RA & RP3K)";
     }
   }
 
   function handlePtwcSendBackToWorker() {
     const acc = getCurrentAccount();
     const ptwcNoInp = document.getElementById("ptwcAssignRaNumberInput");
+    const ptwcRp3kNoInp = document.getElementById("ptwcAssignPtwNumberInput");
     const formRaNoInp = document.getElementById("raNumber");
     if (ptwcNoInp && formRaNoInp && ptwcNoInp.value.trim()) {
       formRaNoInp.value = ptwcNoInp.value.trim();
@@ -12310,28 +13524,36 @@ window.PrakarsaApp = (function () {
       return;
     }
 
+    const assignedRp3kNo = ptwcRp3kNoInp ? ptwcRp3kNoInp.value.trim() : "";
+
     const count = getTotalColumnNotesCount(currentColumnNotes);
     const nextStatus = count > 0 ? "Perlu Revisi" : "Disetujui";
-    const savedDoc = upsertCurrentFormDocument(nextStatus);
+    const savedDoc = upsertCurrentFormDocument(nextStatus, assignedRp3kNo);
 
+    if (window.PrakarsaRp3k && typeof window.PrakarsaRp3k.applyAssignedNumbers === "function") {
+      window.PrakarsaRp3k.applyAssignedNumbers(savedDoc.raNo, savedDoc.rp3kNo || assignedRp3kNo);
+    }
+
+    const rp3kLabelMsg = savedDoc.rp3kNo ? ` & Nomor RP3K/PTW (${savedDoc.rp3kNo})` : "";
     pushRealtimeNotification({
       raNo: savedDoc.raNo,
       targetRoles: ["PA", "AA", "RAF", "SC", "PTWC"],
       fromRole: acc.displayUpper,
       status: nextStatus,
-      message: `${acc.displayUpper} telah memberikan Nomor RA (${savedDoc.raNo}) dan mengirim ulang hasil review (${count} Note revisi) untuk dilihat pekerja di menu Status.`
+      message: `${acc.displayUpper} telah memberikan Nomor RA (${savedDoc.raNo})${rp3kLabelMsg} dan mengirim ulang hasil review (${count} Note revisi) untuk dilihat pekerja di menu Status.`
     });
 
     renderReviewAuthToolbar();
     renderPengajuanTable();
     renderStatusTable();
+    renderDatabaseTable();
     showToast(
-      `Dokumen telah diberi Nomor (${savedDoc.raNo}) dan dikirim ulang ke Pekerja (${count} Note revisi)!`
+      `Dokumen telah diberi Nomor RA (${savedDoc.raNo})${rp3kLabelMsg} dan dikirim ulang ke Pekerja (${count} Note revisi)!`
     );
     window.PrakarsaNavigation.goTo(acc.isPTWC ? "pengajuan" : "status");
   }
 
-  // Panel Toolbar Pemeriksaan, Pemberian Nomor RA oleh PTWC, Note Revisi & Otorisasi di atas Formulir RA
+  // Panel Toolbar Pemeriksaan, Pemberian Nomor RA & RP3K oleh PTWC, Note Revisi & Otorisasi di atas Formulir RA
   function renderReviewAuthToolbar() {
     updateStep3ActionButtons();
     const container = document.getElementById("raReviewAuthToolbar");
@@ -12349,6 +13571,7 @@ window.PrakarsaApp = (function () {
     const raDisplayNo =
       (document.getElementById("raNumber") && document.getElementById("raNumber").value.trim()) ||
       activeEditingRaNo;
+    const rp3kDisplayNo = (activeDoc && activeDoc.rp3kNo) || "";
     const statusText = activeDoc && activeDoc.status && activeDoc.status !== "Draft" ? activeDoc.status : "Menunggu Pemeriksaan";
     const totalNotes = getTotalColumnNotesCount(currentColumnNotes);
     const submitterLabel = (activeDoc && activeDoc.submitterRole) || "PA / AA";
@@ -12389,50 +13612,62 @@ window.PrakarsaApp = (function () {
     const leftBoxHTML = isReviewer
       ? `
           <div class="ra-review-box">
-            <h4>1. Pemberian Nomor RA &amp; Note Revisi Komponen (${acc.displayUpper})</h4>
+            <h4>1. Pemberian Nomor RA &amp; Nomor RP3K/PTW serta Note Revisi (${acc.displayUpper})</h4>
             <p>
-              Pengaju: <strong>${submitterLabel}</strong>. Silakan isi/berikan <strong>Nomor RA</strong> di bawah, tekan tombol <strong>"Note"</strong> di kanan setiap komponen RA untuk menulis catatan revisi, lalu klik <strong>Kirim Ulang</strong> agar dilihat pekerja di menu Status.
+              Pengaju: <strong>${submitterLabel}</strong>. Silakan berikan <strong>Nomor RA</strong> dan <strong>Nomor RP3K / PTW</strong> di bawah, tekan tombol <strong>"Note"</strong> di kanan setiap komponen RA untuk menulis catatan revisi, lalu klik <strong>Kirim Ulang</strong> agar dilihat pekerja di menu Status.
             </p>
-            <div style="margin: 10px 0; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <label for="ptwcAssignRaNumberInput" style="font-size:12px; font-weight:800; color:#0F264A;">Nomor RA (PTWC):</label>
-              <input
-                type="text"
-                id="ptwcAssignRaNumberInput"
-                value="${cleanInitialNo.replace(/"/g, "&quot;")}"
-                placeholder="Contoh: RA/PHEWMO/2026/003"
-                style="flex:1; min-width:210px; padding:7px 11px; border:1.5px solid #0284C7; border-radius:7px; font-size:13px; font-weight:700; color:#0F172A;"
-              />
+            <div style="margin: 10px 0; display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+              <div style="display:flex; flex-direction:column; gap:4px;">
+                <label for="ptwcAssignRaNumberInput" style="font-size:11.5px; font-weight:800; color:#0F264A;">Nomor RA (PTWC):</label>
+                <input
+                  type="text"
+                  id="ptwcAssignRaNumberInput"
+                  value="${cleanInitialNo.replace(/"/g, "&quot;")}"
+                  placeholder="Contoh: RA/PHEWMO/2026/003"
+                  style="padding:7px 11px; border:1.5px solid #0284C7; border-radius:7px; font-size:13px; font-weight:700; color:#0F172A;"
+                />
+              </div>
+              <div style="display:flex; flex-direction:column; gap:4px;">
+                <label for="ptwcAssignPtwNumberInput" style="font-size:11.5px; font-weight:800; color:#0F264A;">Nomor RP3K / PTW (PTWC):</label>
+                <input
+                  type="text"
+                  id="ptwcAssignPtwNumberInput"
+                  value="${rp3kDisplayNo.replace(/"/g, "&quot;")}"
+                  placeholder="Contoh: PTW/PHEWMO/2026/003"
+                  style="padding:7px 11px; border:1.5px solid #0284C7; border-radius:7px; font-size:13px; font-weight:700; color:#0F172A;"
+                />
+              </div>
             </div>
             <div class="ra-review-actions-row">
               <button type="button" class="btn-send-revisi" id="btnSendRevisiToPA">
                 Kirim Ulang ke Pekerja (${totalNotes} Note Revisi)
               </button>
               <button type="button" class="btn-authorize-ra" id="btnApproveToDatabase">
-                ✓ Setujui &amp; Simpan ke Database
+                ✓ Setujui &amp; Simpan ke Data RA
               </button>
-              <button type="button" class="btn-outline" id="btnSaveDirectReviewerEdit" style="padding:8px 13px; font-size:12px;">
-                Simpan Perubahan Review
+              <button type="button" class="btn-outline" id="btnSaveDirectReviewerEdit">
+                <span>Simpan Perubahan Review</span>
               </button>
             </div>
           </div>
         `
       : `
           <div class="ra-review-box">
-            <h4>1. Hasil Review &amp; Nomor RA dari PTWC (POV ${acc.displayUpper})</h4>
+            <h4>1. Hasil Review, Nomor RA &amp; Nomor RP3K/PTW dari PTWC (POV ${acc.displayUpper})</h4>
             <p>
-              Nomor RA Anda: <strong>${raDisplayNo}</strong>.
+              Nomor RA: <strong>${raDisplayNo}</strong>${rp3kDisplayNo ? ` • Nomor RP3K/PTW: <strong>${rp3kDisplayNo}</strong>` : ""}.
               ${
                 totalNotes > 0
                   ? `Terdapat <strong>${totalNotes} catatan revisi</strong> dari PTWC. Klik <strong>ikon tanda seru merah (!)</strong> di kanan komponen RA untuk membaca panel catatan revisi, perbaiki bila perlu, lalu <strong>Download Excel (.xlsx) / PDF (.pdf)</strong> di Tahap 3.`
-                  : `Dokumen RA Anda telah direview dan diberi nomor. Silakan menuju Tahap 3 untuk <strong>Download Excel (.xlsx) / PDF (.pdf)</strong>.`
+                  : `Dokumen RA &amp; RP3K Anda telah direview dan diberi nomor. Silakan menuju Tahap 3 atau menu RP3K untuk <strong>Download Excel (.xlsx) / PDF (.pdf)</strong>.`
               }
             </p>
             <div class="ra-review-actions-row">
               <button type="button" class="btn-authorize-ra" id="btnResubmitFromPA" style="background:#0284C7;">
-                Ajukan Ulang Ke PTWC
+                Ajukan Ulang ke PTWC
               </button>
-              <button type="button" class="btn-outline" id="btnJumpToDownloadStep3" style="padding:8px 13px; font-size:12px;">
-                Ke Tahap 3 (Download Excel / PDF) →
+              <button type="button" class="btn-outline" id="btnJumpToDownloadStep3">
+                <span>Ke Tahap 3 (Download Excel / PDF) →</span>
               </button>
             </div>
           </div>
@@ -12454,11 +13689,19 @@ window.PrakarsaApp = (function () {
             }
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-outline" id="btnToolbarBackToStatus" style="padding:6px 12px; font-size:12px;">
-              ← Kembali ke ${acc.isPTWC ? "Pengajuan RA" : "Menu Status"}
+            <button type="button" class="btn-outline" id="btnToolbarBackToStatus">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Kembali ke ${acc.isPTWC ? "Pengajuan RA" : "Menu Status"}</span>
             </button>
-            <button type="button" class="btn-outline" id="btnToolbarNewBlankRA" style="padding:6px 12px; font-size:12px;">
-              + Buat Form RA Baru (Kosong)
+            <button type="button" class="btn-outline btn-outline-accent" id="btnToolbarNewBlankRA">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Buat Form RA Baru (Kosong)</span>
             </button>
           </div>
         </div>
@@ -12571,8 +13814,9 @@ window.PrakarsaApp = (function () {
       btnSendRevisi.addEventListener("click", handlePtwcSendBackToWorker);
     }
 
-    // Bind tombol Setujui & Simpan ke Database
+    // Bind tombol Setujui & Simpan ke Data RA
     const btnApproveDb = document.getElementById("btnApproveToDatabase");
+    const ptwcRp3kNoInp = document.getElementById("ptwcAssignPtwNumberInput");
     if (btnApproveDb && isReviewer) {
       btnApproveDb.addEventListener("click", () => {
         if (ptwcNoInp && formRaNoInp && ptwcNoInp.value.trim()) {
@@ -12580,23 +13824,27 @@ window.PrakarsaApp = (function () {
         }
         const currentRaVal = formRaNoInp ? formRaNoInp.value.trim() : "";
         if (!currentRaVal || currentRaVal.includes("BELUM DIBERI NOMOR")) {
-          showToast("Mohon isi Nomor RA terlebih dahulu sebelum menyetujui dan menyimpan ke Database.");
+          showToast("Mohon isi Nomor RA terlebih dahulu sebelum menyetujui dan menyimpan ke Data RA.");
           if (ptwcNoInp) ptwcNoInp.focus();
           return;
         }
-        const savedDoc = upsertCurrentFormDocument("Disetujui");
+        const assignedRp3kVal = ptwcRp3kNoInp ? ptwcRp3kNoInp.value.trim() : "";
+        const savedDoc = upsertCurrentFormDocument("Disetujui", assignedRp3kVal);
+        if (window.PrakarsaRp3k && typeof window.PrakarsaRp3k.applyAssignedNumbers === "function") {
+          window.PrakarsaRp3k.applyAssignedNumbers(savedDoc.raNo, savedDoc.rp3kNo || assignedRp3kVal);
+        }
         pushRealtimeNotification({
           raNo: savedDoc.raNo,
           targetRoles: ["PA", "AA", "RAF", "SC", "PTWC"],
           fromRole: acc.displayUpper,
           status: "Disetujui",
-          message: `Dokumen RA (${savedDoc.raNo}) telah DISETUJUI oleh ${acc.displayUpper} dan tersimpan di menu Database.`
+          message: `Dokumen RA (${savedDoc.raNo})${savedDoc.rp3kNo ? ` & RP3K (${savedDoc.rp3kNo})` : ""} telah DISETUJUI oleh ${acc.displayUpper} dan tersimpan di menu Data RA.`
         });
         renderReviewAuthToolbar();
         renderPengajuanTable();
         renderStatusTable();
         renderDatabaseTable();
-        showToast(`Dokumen ${savedDoc.raNo} telah DISETUJUI dan tersimpan di menu Database!`);
+        showToast(`Dokumen ${savedDoc.raNo} telah DISETUJUI dan tersimpan di menu Data RA!`);
         window.PrakarsaNavigation.goTo("database");
       });
     }
@@ -12608,18 +13856,23 @@ window.PrakarsaApp = (function () {
         if (ptwcNoInp && formRaNoInp && ptwcNoInp.value.trim()) {
           formRaNoInp.value = ptwcNoInp.value.trim();
         }
+        const assignedRp3kVal = ptwcRp3kNoInp ? ptwcRp3kNoInp.value.trim() : "";
         const currStatus = activeDoc && activeDoc.status !== "Draft" ? activeDoc.status : "Menunggu Pemeriksaan";
-        const savedDoc = upsertCurrentFormDocument(currStatus);
+        const savedDoc = upsertCurrentFormDocument(currStatus, assignedRp3kVal);
+        if (window.PrakarsaRp3k && typeof window.PrakarsaRp3k.applyAssignedNumbers === "function") {
+          window.PrakarsaRp3k.applyAssignedNumbers(savedDoc.raNo, savedDoc.rp3kNo || assignedRp3kVal);
+        }
         pushRealtimeNotification({
           raNo: savedDoc.raNo,
           targetRoles: ["PA", "AA", "RAF", "SC", "PTWC"],
           fromRole: acc.displayUpper,
           status: savedDoc.status,
-          message: `${acc.displayUpper} memperbarui hasil review & Nomor RA pada dokumen ${savedDoc.raNo}.`
+          message: `${acc.displayUpper} memperbarui hasil review & Nomor RA/RP3K pada dokumen ${savedDoc.raNo}.`
         });
         renderReviewAuthToolbar();
         renderPengajuanTable();
         renderStatusTable();
+        renderDatabaseTable();
         showToast(`Perubahan review pada dokumen ${savedDoc.raNo} berhasil disimpan oleh ${acc.displayUpper}.`);
       });
     }
@@ -12852,8 +14105,14 @@ window.PrakarsaApp = (function () {
     const submitterRoleLabel =
       (prevDoc && prevDoc.submitterRole) || acc.subRole || acc.displayUpper || "PA Process";
 
+    const rp3kPtwInp = document.getElementById("rp3kPtwNo");
+    const finalRp3kNo =
+      (prevDoc && prevDoc.rp3kNo) ||
+      (rp3kPtwInp && rp3kPtwInp.value.trim()) ||
+      "";
+
     const notesCount = getTotalColumnNotesCount(currentColumnNotes);
-    let summaryNote = `Diajukan oleh ${submitterRoleLabel} ke PTWC — Menunggu pemberian Nomor RA & Review.`;
+    let summaryNote = `Diajukan oleh ${submitterRoleLabel} ke PTWC — Menunggu pemberian Nomor RA & RP3K serta Review.`;
     if (statusType === "Perlu Revisi") {
       summaryNote = `Telah direview oleh PTWC (${finalRaNo}). Terdapat ${notesCount} catatan revisi (Note) pada komponen RA.`;
     } else if (statusType === "Disetujui") {
@@ -12862,6 +14121,7 @@ window.PrakarsaApp = (function () {
 
     return {
       raNo: finalRaNo,
+      rp3kNo: finalRp3kNo,
       validUntil: validUntilDate,
       submitterRole: submitterRoleLabel,
       categoryId: selectedCategory || "general",
@@ -12884,13 +14144,23 @@ window.PrakarsaApp = (function () {
       hazardSteps: JSON.parse(JSON.stringify(hazardSteps)),
       thaState: JSON.parse(JSON.stringify(thaState)),
       columnNotes: JSON.parse(JSON.stringify(currentColumnNotes || {})),
-      authorizations: JSON.parse(JSON.stringify(currentAuthorizations || {}))
+      authorizations: JSON.parse(JSON.stringify(currentAuthorizations || {})),
+      rp3kData: (prevDoc && prevDoc.rp3kData) || null
     };
   }
 
-  function upsertCurrentFormDocument(statusType) {
+  function upsertCurrentFormDocument(statusType, overrideRp3kNo, overrideRp3kData) {
     const previousRaNo = activeEditingRaNo;
     const newDoc = collectFormEntry(statusType);
+    if (typeof overrideRp3kNo === "string" && overrideRp3kNo.trim()) {
+      newDoc.rp3kNo = overrideRp3kNo.trim();
+    }
+    if (overrideRp3kData && typeof overrideRp3kData === "object") {
+      newDoc.rp3kData = overrideRp3kData;
+      if (overrideRp3kData.ptwNo && !newDoc.rp3kNo) {
+        newDoc.rp3kNo = overrideRp3kData.ptwNo;
+      }
+    }
     const docs = getStoredDocuments();
     let existingIdx = -1;
     if (previousRaNo) {
@@ -12952,67 +14222,20 @@ window.PrakarsaApp = (function () {
     if (specLocInp) specLocInp.value = doc.specificLocation || "";
     if (jobDescInp) jobDescInp.value = doc.description || "";
 
-    // Render ulang anggota Tim Kaji Risiko
-    const teamWrapper = document.getElementById("teamMembersWrapper");
-    if (teamWrapper) {
-      teamWrapper.innerHTML = "";
-      const members =
-        Array.isArray(doc.teamMembers) && doc.teamMembers.length > 0
-          ? doc.teamMembers
-          : [{ name: "PERFORMING AUTHORITY", role: "PA", signFile: "" }];
-
-      members.forEach((m, idx) => {
-        const row = document.createElement("div");
-        row.className = "team-member-row";
-        row.innerHTML = `
-          <div class="input-with-icon">
-            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-            <input type="text" name="teamName[]" placeholder="Nama Tim #${idx + 1}" value="${m.name || ""}" />
-          </div>
-          <div class="input-with-icon">
-            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="8.5" cy="7" r="4"></circle>
-              <polyline points="17 11 19 13 23 9"></polyline>
-            </svg>
-            <select name="teamRole[]">
-              <option value="">Jabatan (AA / PA / RAF)</option>
-              <option value="AA" ${m.role === "AA" ? "selected" : ""}>AA (Area Authority)</option>
-              <option value="PA" ${m.role === "PA" ? "selected" : ""}>PA (Performing Authority)</option>
-              <option value="RAF" ${m.role === "RAF" ? "selected" : ""}>RAF (Risk Assessment Facilitator)</option>
-            </select>
-          </div>
-          <label class="signature-upload-box ${m.signDataUrl || m.signFile ? "has-file" : ""}">
-            <input type="file" accept="image/png,image/jpeg" class="signature-file-input" hidden />
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
-            <span class="file-upload-text">${m.signFile ? "TTD: " + m.signFile : "Upload TTD"}</span>
-          </label>
-          ${
-            idx === 0
-              ? `<div class="row-spacer"></div>`
-              : `<button type="button" class="btn-remove-row" title="Hapus anggota">&times;</button>`
-          }
-        `;
-        const fileInp = row.querySelector(".signature-file-input");
-        if (fileInp && m.signDataUrl) {
-          fileInp._signDataUrl = m.signDataUrl;
-          fileInp._signFileName = m.signFile || "TTD.png";
-        }
-        const removeBtn = row.querySelector(".btn-remove-row");
-        if (removeBtn) {
-          removeBtn.addEventListener("click", () => row.remove());
-        }
-        bindSignatureInputs(row);
-        teamWrapper.appendChild(row);
-      });
+    // Render ulang anggota Tim Kaji Risiko (Pastikan minimal 3 role utama: RAF, AA, PA)
+    let loadedMembers =
+      Array.isArray(doc.teamMembers) && doc.teamMembers.length > 0
+        ? JSON.parse(JSON.stringify(doc.teamMembers))
+        : [];
+    if (loadedMembers.length < 3) {
+      const hasRaf = loadedMembers.some((x) => x.role === "RAF" || x.role === "Risk Assessment Facilitator");
+      const hasAa = loadedMembers.some((x) => x.role === "AA");
+      const hasPa = loadedMembers.some((x) => x.role === "PA");
+      if (!hasRaf) loadedMembers.unshift({ name: "", role: "Risk Assessment Facilitator", signFile: "" });
+      if (!hasAa) loadedMembers.push({ name: "", role: "AA", signFile: "" });
+      if (!hasPa) loadedMembers.push({ name: "", role: "PA", signFile: "" });
     }
+    renderTeamMembersList(loadedMembers);
 
     // Isi RA Reviewer
     const reviewerRows = document.querySelectorAll(".reviewer-row");
@@ -13065,6 +14288,13 @@ window.PrakarsaApp = (function () {
     renderAllColumnNoteWidgets();
     renderReviewAuthToolbar();
 
+    if (window.PrakarsaRp3k && typeof window.PrakarsaRp3k.applyAssignedNumbers === "function") {
+      window.PrakarsaRp3k.applyAssignedNumbers(
+        doc.raNo && !doc.raNo.includes("BELUM DIBERI NOMOR") ? doc.raNo : "",
+        doc.rp3kNo || ""
+      );
+    }
+
     window.PrakarsaNavigation.goTo("ra");
     switchRAStep(targetStep || 1);
   }
@@ -13109,6 +14339,7 @@ window.PrakarsaApp = (function () {
     renderWorkCategories();
     renderSiteLocations();
     renderWorkAreas();
+    renderTeamMembersList(DEFAULT_THREE_TEAM_ROLES);
     renderHazardSteps();
     renderTHACategories();
     renderAllColumnNoteWidgets();
@@ -13343,11 +14574,36 @@ window.PrakarsaApp = (function () {
     });
   }
 
+  function getAllDataRARecords() {
+    const docs = getStoredDocuments();
+    const approved = getApprovedDatabaseRecords();
+    const merged = [];
+    const seen = new Set();
+
+    docs.forEach((d) => {
+      if (!d) return;
+      const key = d.raNo || `${d.description}_${d.regDate}`;
+      seen.add(key);
+      merged.push(d);
+    });
+
+    approved.forEach((d) => {
+      if (!d) return;
+      const key = d.raNo || `${d.description}_${d.regDate}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        merged.push(d);
+      }
+    });
+
+    return merged;
+  }
+
   function updateSidebarBadges() {
     const docs = getStoredDocuments();
     const pengajuanCount = docs.filter((d) => d.status === "Menunggu Pemeriksaan").length;
     const revisiCount = docs.filter((d) => d.status === "Perlu Revisi").length;
-    const approvedCount = getApprovedDatabaseRecords().length;
+    const allDataRaCount = getAllDataRARecords().length;
 
     const pengajuanBadge = document.getElementById("navPengajuanBadge");
     if (pengajuanBadge) {
@@ -13363,41 +14619,45 @@ window.PrakarsaApp = (function () {
 
     const dbBadge = document.getElementById("navDatabaseBadge");
     if (dbBadge) {
-      dbBadge.textContent = String(approvedCount);
-      dbBadge.style.display = approvedCount > 0 ? "inline-flex" : "none";
+      dbBadge.textContent = String(allDataRaCount);
+      dbBadge.style.display = allDataRaCount > 0 ? "inline-flex" : "none";
     }
   }
 
   // =========================================================
-  // MENU DATABASE RA DISETUJUI (KHUSUS POV SC, RAF, DAN PTWC)
+  // MENU DATA RA (KHUSUS POV PTWC, SC, DAN RAF — SELURUH DOKUMEN RA)
   // =========================================================
   function renderDatabaseTable() {
     const tbody = document.getElementById("databaseTableBody");
     if (!tbody) return;
 
-    const allApproved = getApprovedDatabaseRecords();
+    const allRecords = getAllDataRARecords();
 
-    // Update 4 Kartu Statistik Database
+    // Update 4 Kartu Statistik Data RA
     const elTotal = document.getElementById("dbStatTotalApproved");
     const elHotwork = document.getElementById("dbStatHotwork");
     const elCritBreak = document.getElementById("dbStatCriticalBreaking");
     const elGeneral = document.getElementById("dbStatGeneral");
 
-    if (elTotal) elTotal.textContent = String(allApproved.length);
+    if (elTotal) elTotal.textContent = String(allRecords.length);
     if (elHotwork) {
-      elHotwork.textContent = String(allApproved.filter((d) => d.categoryId === "hotwork").length);
+      elHotwork.textContent = String(allRecords.filter((d) => d.categoryId === "hotwork").length);
     }
     if (elCritBreak) {
       elCritBreak.textContent = String(
-        allApproved.filter((d) => d.categoryId === "critical" || d.categoryId === "breaking").length
+        allRecords.filter((d) => d.categoryId === "critical" || d.categoryId === "breaking").length
       );
     }
     if (elGeneral) {
-      elGeneral.textContent = String(allApproved.filter((d) => d.categoryId === "general").length);
+      elGeneral.textContent = String(allRecords.filter((d) => d.categoryId === "general").length);
     }
 
     const q = (currentDbSearchQuery || "").trim().toLowerCase();
-    const filtered = allApproved.filter((doc) => {
+    const filtered = allRecords.filter((doc) => {
+      const docStatus = doc.status && doc.status !== "Draft" ? doc.status : "Menunggu Pemeriksaan";
+      if (currentDbStatusFilter !== "ALL" && docStatus !== currentDbStatusFilter) {
+        return false;
+      }
       if (currentDbAreaFilter !== "ALL" && doc.area !== currentDbAreaFilter) {
         return false;
       }
@@ -13405,7 +14665,7 @@ window.PrakarsaApp = (function () {
         return false;
       }
       if (!q) return true;
-      const hay = `${doc.raNo || ""} ${doc.submitterRole || ""} ${doc.description || ""} ${doc.area || ""} ${doc.specificLocation || ""} ${doc.teamLeader || ""}`.toLowerCase();
+      const hay = `${doc.raNo || ""} ${doc.rp3kNo || ""} ${doc.submitterRole || ""} ${doc.description || ""} ${doc.area || ""} ${doc.specificLocation || ""} ${doc.teamLeader || ""}`.toLowerCase();
       return hay.includes(q);
     });
 
@@ -13415,7 +14675,7 @@ window.PrakarsaApp = (function () {
       tbody.innerHTML = `
         <tr>
           <td colspan="7" style="text-align:center; padding: 28px; color: #64748B;">
-            Belum ada dokumen Risk Assessment berstatus <strong>Disetujui</strong> yang sesuai dengan filter pada Database.
+            Belum ada dokumen Risk Assessment yang sesuai dengan filter pada menu <strong>Data RA</strong>.
           </td>
         </tr>
       `;
@@ -13423,6 +14683,11 @@ window.PrakarsaApp = (function () {
     }
 
     filtered.forEach((doc) => {
+      const displayStatus = doc.status && doc.status !== "Draft" ? doc.status : "Menunggu Pemeriksaan";
+      let badgeClass = "status-review";
+      if (displayStatus === "Perlu Revisi") badgeClass = "status-revisi";
+      else if (displayStatus === "Disetujui") badgeClass = "status-approved";
+
       const authObj = doc.authorizations || {};
       const signedRoles = Object.keys(authObj)
         .filter((k) => authObj[k] && authObj[k].approved)
@@ -13432,9 +14697,11 @@ window.PrakarsaApp = (function () {
       tr.innerHTML = `
         <td>
           <strong style="color:#0F264A; font-size:13.5px;">${doc.raNo}</strong>
-          <div style="margin-top:4px;">
-            <span class="status-badge status-approved" style="font-size:11px; padding:2px 8px;">✓ Disetujui</span>
-          </div>
+          ${
+            doc.rp3kNo
+              ? `<div style="font-size:11.5px; color:#0284C7; font-weight:700; margin-top:2px;">RP3K/PTW: ${doc.rp3kNo}</div>`
+              : `<div style="font-size:11px; color:#64748B; margin-top:2px;">RP3K/PTW: Belum diisi</div>`
+          }
         </td>
         <td>
           <span class="pengajuan-role-chip" style="font-size:11.5px; padding:3px 9px;">${doc.submitterRole || "PA Process"}</span>
@@ -13455,17 +14722,20 @@ window.PrakarsaApp = (function () {
           <div style="font-size:11.5px; color:#065F46;"><strong>s/d:</strong> ${formatDateID(doc.validUntil)}</div>
         </td>
         <td>
-          <div style="font-weight:600;">${doc.reviewer || "Site Controller"}</div>
+          <span class="status-badge ${badgeClass}" style="font-size:11px; padding:3px 9px;">
+            ${displayStatus === "Disetujui" ? "✓ Disetujui" : displayStatus}
+          </span>
+          <div style="font-weight:600; font-size:12px; margin-top:5px;">${doc.reviewer || "Site Controller"}</div>
           ${
             signedRoles.length > 0
-              ? `<div style="font-size:11px; color:#047857; font-weight:800; margin-top:4px;">✓ TTD: ${signedRoles.join(", ")}</div>`
-              : `<div style="font-size:11px; color:#047857; font-weight:700; margin-top:4px;">✓ Terotorisasi di Database</div>`
+              ? `<div style="font-size:11px; color:#047857; font-weight:800; margin-top:3px;">✓ TTD: ${signedRoles.join(", ")}</div>`
+              : ""
           }
         </td>
         <td>
           <div class="table-actions-stack">
             <button type="button" class="btn-table-primary btn-db-open-ra">
-              Lihat / Buka Detail RA
+              Lihat / Review Detail RA
             </button>
             <div style="display:flex; gap:5px;">
               <button type="button" class="btn-table-action btn-db-dl-excel" style="flex:1;">
@@ -13483,7 +14753,7 @@ window.PrakarsaApp = (function () {
       if (btnOpen) {
         btnOpen.addEventListener("click", () => {
           loadDocumentIntoForm(doc.raNo, 1);
-          showToast(`Membuka arsip RA Disetujui (${doc.raNo}) dari Database.`);
+          showToast(`Membuka dokumen RA (${doc.raNo}) dari menu Data RA.`);
         });
       }
 
@@ -13492,11 +14762,11 @@ window.PrakarsaApp = (function () {
         btnExcel.addEventListener("click", async () => {
           loadDocumentIntoForm(doc.raNo, 3);
           const tagMap = buildExcelTagMap();
-          const safeNo = (doc.raNo || "Approved").replace(/[^a-zA-Z0-9_-]/g, "_");
+          const safeNo = (doc.raNo || "DataRA").replace(/[^a-zA-Z0-9_-]/g, "_");
           const outName = `RA_PHE_WMO_${safeNo}.xlsx`;
           if (window.PrakarsaExcelGenerator) {
             const ok = await window.PrakarsaExcelGenerator.generateExcel(tagMap, outName);
-            if (ok) showToast(`File Excel (${outName}) berhasil diunduh dari Database!`);
+            if (ok) showToast(`File Excel (${outName}) berhasil diunduh dari Data RA!`);
           }
         });
       }
@@ -13506,12 +14776,12 @@ window.PrakarsaApp = (function () {
         btnPdf.addEventListener("click", async () => {
           loadDocumentIntoForm(doc.raNo, 3);
           const tagMap = buildExcelTagMap();
-          const safeNo = (doc.raNo || "Approved").replace(/[^a-zA-Z0-9_-]/g, "_");
+          const safeNo = (doc.raNo || "DataRA").replace(/[^a-zA-Z0-9_-]/g, "_");
           const outName = `RA_PHE_WMO_${safeNo}.pdf`;
           if (window.PrakarsaExcelGenerator) {
             showToast(`Sedang menyiapkan PDF 3 Halaman untuk ${doc.raNo}...`);
             const ok = await window.PrakarsaExcelGenerator.generatePdf(tagMap, outName);
-            if (ok) showToast(`File PDF (${outName}) berhasil diunduh dari Database!`);
+            if (ok) showToast(`File PDF (${outName}) berhasil diunduh dari Data RA!`);
           }
         });
       }
@@ -13527,6 +14797,14 @@ window.PrakarsaApp = (function () {
     if (searchInp) {
       searchInp.addEventListener("input", () => {
         currentDbSearchQuery = searchInp.value;
+        renderDatabaseTable();
+      });
+    }
+
+    const statusSel = document.getElementById("dbStatusFilterSelect");
+    if (statusSel) {
+      statusSel.addEventListener("change", () => {
+        currentDbStatusFilter = statusSel.value;
         renderDatabaseTable();
       });
     }
@@ -13801,6 +15079,102 @@ window.PrakarsaApp = (function () {
     });
   }
 
+  function getCurrentRAContextForRP3K() {
+    const raNoInp = document.getElementById("raNumber");
+    const regDateInp = document.getElementById("regDate");
+    const specLocInp = document.getElementById("specificLocation");
+    const jobDescInp = document.getElementById("jobDescription");
+
+    const rawRaNo =
+      (raNoInp && raNoInp.value.trim()) ||
+      (activeEditingRaNo && !activeEditingRaNo.includes("BELUM DIBERI NOMOR") ? activeEditingRaNo : "");
+
+    const docs = getStoredDocuments();
+    const activeDoc = activeEditingRaNo ? docs.find((d) => d.raNo === activeEditingRaNo) : null;
+    const rp3kNo = (activeDoc && activeDoc.rp3kNo) || "";
+
+    let paName = "";
+    let paSignDataUrl = "";
+    let aaName = "";
+    let aaSignDataUrl = "";
+
+    const teamRows = document.querySelectorAll(".team-member-row");
+    teamRows.forEach((row) => {
+      const nameVal = (row.querySelector('input[name="teamName[]"]') && row.querySelector('input[name="teamName[]"]').value.trim()) || "";
+      const roleVal = (row.querySelector('select[name="teamRole[]"]') && row.querySelector('select[name="teamRole[]"]').value) || "";
+      const fileInp = row.querySelector(".signature-file-input");
+      const signDataUrl = fileInp && fileInp._signDataUrl ? fileInp._signDataUrl : "";
+      if (roleVal === "PA" && !paName && nameVal) {
+        paName = nameVal;
+        paSignDataUrl = signDataUrl;
+      } else if (roleVal === "AA" && !aaName && nameVal) {
+        aaName = nameVal;
+        aaSignDataUrl = signDataUrl;
+      }
+    });
+
+    if (!paSignDataUrl && currentAuthorizations && currentAuthorizations.pa && currentAuthorizations.pa.ttdDataUrl) {
+      paSignDataUrl = currentAuthorizations.pa.ttdDataUrl;
+    }
+    if (!aaSignDataUrl && currentAuthorizations && currentAuthorizations.aa && currentAuthorizations.aa.ttdDataUrl) {
+      aaSignDataUrl = currentAuthorizations.aa.ttdDataUrl;
+    }
+
+    const siteStr = selectedSite || (activeDoc && activeDoc.site) || "";
+    const areaStr = selectedArea || (activeDoc && activeDoc.area) || "";
+    const specLocStr = (specLocInp && specLocInp.value.trim()) || (activeDoc && activeDoc.specificLocation) || "";
+    const combinedFacilitySite = [siteStr, areaStr, specLocStr].filter(Boolean).join(" — ");
+
+    return {
+      hasRAData: Boolean(
+        siteStr ||
+        areaStr ||
+        (jobDescInp && jobDescInp.value.trim()) ||
+        hazardSteps.some((s) => (s.hazard || "").trim() || (s.stepDescription || "").trim())
+      ),
+      raNo: rawRaNo,
+      rp3kNo: rp3kNo,
+      site: siteStr,
+      area: areaStr,
+      specificLocation: specLocStr,
+      combinedFacilitySite: combinedFacilitySite,
+      jobDescription: (jobDescInp && jobDescInp.value.trim()) || (activeDoc && activeDoc.description) || "",
+      regDate: (regDateInp && regDateInp.value) || (activeDoc && activeDoc.regDate) || "",
+      categoryId: selectedCategory || (activeDoc && activeDoc.categoryId) || "",
+      hazardSteps: JSON.parse(JSON.stringify(hazardSteps || [])),
+      paName: paName,
+      paSignDataUrl: paSignDataUrl,
+      aaName: aaName,
+      aaSignDataUrl: aaSignDataUrl
+    };
+  }
+
+  function submitRAWithRP3KToPTWC(rp3kPayload) {
+    const acc = getCurrentAccount();
+    // Simpan / perbarui dokumen RA beserta data RP3K dan ajukan ke PTWC
+    const savedDoc = upsertCurrentFormDocument(
+      "Menunggu Pemeriksaan",
+      rp3kPayload && rp3kPayload.ptwNo ? rp3kPayload.ptwNo : "",
+      rp3kPayload || null
+    );
+    pushRealtimeNotification({
+      raNo: savedDoc.raNo,
+      targetRoles: ["PTWC", "RAF", "AA", "SC", "PA"],
+      fromRole: acc.displayUpper,
+      status: "Menunggu Pemeriksaan",
+      message: `${acc.displayUpper} mengajukan dokumen RA & RP3K (${savedDoc.description}) ke PTWC untuk direview serta diberi Nomor RA & Nomor RP3K/PTW.`
+    });
+    renderPengajuanTable();
+    renderStatusTable();
+    renderDatabaseTable();
+    renderReviewAuthToolbar();
+    showToast(
+      `Pengajuan Nomor RA & RP3K berhasil dikirim ke PTWC oleh ${acc.displayUpper}!`
+    );
+    window.PrakarsaNavigation.goTo(acc.isPTWC ? "pengajuan" : "status");
+    return savedDoc;
+  }
+
   function onRoleChanged(accountObj) {
     renderAllColumnNoteWidgets();
     renderReviewAuthToolbar();
@@ -13853,6 +15227,16 @@ window.PrakarsaApp = (function () {
       btnResendBottom.addEventListener("click", handlePtwcSendBackToWorker);
     }
 
+    const btnGoToRp3kFromRA = document.getElementById("btnGoToRp3kFromRA");
+    if (btnGoToRp3kFromRA) {
+      btnGoToRp3kFromRA.addEventListener("click", () => {
+        if (window.PrakarsaRp3k && typeof window.PrakarsaRp3k.syncFromRA === "function") {
+          window.PrakarsaRp3k.syncFromRA(true);
+        }
+        window.PrakarsaNavigation.goTo("rp3k");
+      });
+    }
+
     const raForm = document.getElementById("raForm");
     if (raForm) {
       const clearInputError = (e) => {
@@ -13878,13 +15262,14 @@ window.PrakarsaApp = (function () {
           targetRoles: ["PTWC", "RAF", "AA", "SC", "PA"],
           fromRole: acc.displayUpper,
           status: "Menunggu Pemeriksaan",
-          message: `${acc.displayUpper} mengajukan dokumen RA (${savedDoc.description}) ke PTWC untuk direview & diberi Nomor RA.`
+          message: `${acc.displayUpper} mengajukan dokumen RA (${savedDoc.description}) ke PTWC untuk direview serta diberi Nomor RA & Nomor RP3K/PTW.`
         });
         renderPengajuanTable();
         renderStatusTable();
+        renderDatabaseTable();
         renderReviewAuthToolbar();
         showToast(
-          `Dokumen RA berhasil diajukan ke PTWC oleh ${acc.displayUpper}!`
+          `Dokumen RA berhasil diajukan ke PTWC (Minta Nomor RA & RP3K) oleh ${acc.displayUpper}!`
         );
         window.PrakarsaNavigation.goTo(acc.isPTWC ? "pengajuan" : "status");
       });
@@ -13917,7 +15302,9 @@ window.PrakarsaApp = (function () {
     switchRAStep: switchRAStep,
     onRoleChanged: onRoleChanged,
     loadDocumentIntoForm: loadDocumentIntoForm,
-    startNewBlankRA: startNewBlankRA
+    startNewBlankRA: startNewBlankRA,
+    getCurrentRAContextForRP3K: getCurrentRAContextForRP3K,
+    submitRAWithRP3KToPTWC: submitRAWithRP3KToPTWC
   };
 })();
 
@@ -13929,12 +15316,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* =========================================================
    FILE: js/rp3k.js
-   FUNGSI: Modul MANDIRI menu RP3K (Rencana Pertolongan Pertama
-   Pada Kecelakaan). Terpisah total dari js/app.js (RA) — tidak
-   memakai state RA sama sekali. Data: PRAKARSA_DATA.rp3kCategories.
-   Unduhan: PrakarsaExcelGenerator.generateRp3kExcel / generateRp3kPdf.
+   FUNGSI: Modul RP3K (Rencana Pertolongan Pertama Pada Kecelakaan).
+   - Dapat diisi mandiri atau disinkronkan otomatis dari Data & Bahaya RA
+     (Nomor RA/PTW, Fasilitas/Site & Area Lokasi, Deskripsi Pekerjaan, Nama & TTD PA/AA).
+   - Menyediakan Rekomendasi Otomatis Kategori Darurat RP3K (1–22) yang selaras
+     dengan bahaya & dampak yang dipilih di RA agar tidak rancu.
+   - Mendukung pengajuan Nomor RA & RP3K ke PTWC serta unduh Excel (.xlsx) & PDF (.pdf).
    ========================================================= */
-(function () {
+window.PrakarsaRp3k = (function () {
   "use strict";
 
   let state = {};
@@ -13978,7 +15367,378 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function isActive(c) {
     const st = state[c.id];
-    return st.checked || st.items.some(Boolean);
+    return st && (st.checked || st.items.some(Boolean));
+  }
+
+  function getRAContext() {
+    if (window.PrakarsaApp && typeof window.PrakarsaApp.getCurrentRAContextForRP3K === "function") {
+      return window.PrakarsaApp.getCurrentRAContextForRP3K();
+    }
+    return null;
+  }
+
+  function syncFromRA(showToastMsg) {
+    const ctx = getRAContext();
+    if (!ctx) return;
+
+    const ptwInp = $("rp3kPtwNo");
+    const jsaInp = $("rp3kJsaNo");
+    const siteInp = $("rp3kSite");
+    const descInp = $("rp3kJobDesc");
+    const paNameInp = $("rp3kPaName");
+    const aaNameInp = $("rp3kAaName");
+    const paDateInp = $("rp3kPaDate");
+    const aaDateInp = $("rp3kAaDate");
+    const syncBadge = $("rp3kAutoSyncBadge");
+
+    if (jsaInp && ctx.raNo) {
+      jsaInp.value = ctx.raNo;
+    }
+    if (ptwInp && ctx.rp3kNo) {
+      ptwInp.value = ctx.rp3kNo;
+    }
+    if (siteInp && ctx.combinedFacilitySite) {
+      siteInp.value = ctx.combinedFacilitySite;
+    }
+    if (descInp && ctx.jobDescription) {
+      descInp.value = ctx.jobDescription;
+    }
+    if (paNameInp && ctx.paName && !paNameInp.value.trim()) {
+      paNameInp.value = ctx.paName;
+    }
+    if (aaNameInp && ctx.aaName && !aaNameInp.value.trim()) {
+      aaNameInp.value = ctx.aaName;
+    }
+    if (ctx.regDate) {
+      if (paDateInp) paDateInp.value = ctx.regDate;
+      if (aaDateInp) aaDateInp.value = ctx.regDate;
+    }
+    if (ctx.paSignDataUrl && !paTtd) {
+      paTtd = ctx.paSignDataUrl;
+      const paLbl = $("rp3kPaTtdLabel");
+      if (paLbl) paLbl.textContent = "TTD PA terhubung otomatis dari Form RA";
+    }
+    if (ctx.aaSignDataUrl && !aaTtd) {
+      aaTtd = ctx.aaSignDataUrl;
+      const aaLbl = $("rp3kAaTtdLabel");
+      if (aaLbl) aaLbl.textContent = "TTD AA terhubung otomatis dari Form RA";
+    }
+
+    if (syncBadge) {
+      syncBadge.style.display = ctx.hasRAData ? "inline-flex" : "none";
+    }
+
+    render();
+
+    if (showToastMsg) {
+      toast("Data Informasi Pekerjaan & Rekomendasi Bahaya dari RA berhasil disinkronkan ke RP3K!");
+    }
+  }
+
+  function applyAssignedNumbers(raNo, rp3kNo) {
+    const jsaInp = $("rp3kJsaNo");
+    const ptwInp = $("rp3kPtwNo");
+    if (jsaInp && raNo && !raNo.includes("BELUM DIBERI NOMOR")) {
+      jsaInp.value = raNo;
+    }
+    if (ptwInp && rp3kNo) {
+      ptwInp.value = rp3kNo;
+    }
+  }
+
+  function computeSmartRP3KSuggestions() {
+    const ctx = getRAContext();
+    const rp3kDesc = (($("rp3kJobDesc") && $("rp3kJobDesc").value) || "").trim().toLowerCase();
+
+    let hazardImpactText = "";
+    let stepAndCtrlText = "";
+    let catId = "";
+    let jobDescStr = "";
+
+    if (ctx) {
+      catId = ctx.categoryId || "";
+      jobDescStr = (ctx.jobDescription || "").trim().toLowerCase();
+      if (Array.isArray(ctx.hazardSteps)) {
+        hazardImpactText = ctx.hazardSteps
+          .map((s) => `${s.hazard || ""} ${s.impact || ""}`)
+          .join(" ")
+          .trim()
+          .toLowerCase();
+        stepAndCtrlText = ctx.hazardSteps
+          .map((s) => {
+            const ctrlTxt = Array.isArray(s.controls) ? s.controls.map((c) => c.text || "").join(" ") : "";
+            return `${s.stepDescription || ""} ${ctrlTxt}`;
+          })
+          .join(" ")
+          .trim()
+          .toLowerCase();
+      }
+    }
+
+    const fullText = `${hazardImpactText} ${stepAndCtrlText} ${jobDescStr} ${rp3kDesc}`.trim();
+    if (!fullText) return [];
+
+    function scoreRp3kKeywords(keywords, permitBonusCat) {
+      let score = 0;
+      if (permitBonusCat && catId === permitBonusCat && fullText.length > 0) {
+        score += 6;
+      }
+      keywords.forEach((kw) => {
+        if (hazardImpactText.includes(kw)) {
+          score += 15;
+        } else if (stepAndCtrlText.includes(kw) || jobDescStr.includes(kw) || rp3kDesc.includes(kw)) {
+          score += 7;
+        }
+      });
+      return score;
+    }
+
+    // Pemetaan selektif & presisi antara Bahaya/Dampak di RA dengan 22 Kategori Keadaan Darurat RP3K
+    const rules = [
+      {
+        id: "rp3k_1",
+        reason: "Sesuai bahaya ruang terbatas / pengap / kekurangan oksigen / sesak napas di RA",
+        score: () =>
+          scoreRp3kKeywords(["kekurangan oksigen", "oksigen rendah", "sesak napas", "ruang terbatas", "confined space", "pengap", "dalam tangki", "dalam vessel"])
+      },
+      {
+        id: "rp3k_2",
+        reason: "Sesuai bahaya paparan gas H2S / uap hidrokarbon / gas beracun di RA",
+        score: () =>
+          scoreRp3kKeywords(["h2s", "gas beracun", "uap beracun", "uap gas", "menghirup gas", "keracunan", "hidrokarbon", "scba"], "breaking")
+      },
+      {
+        id: "rp3k_3",
+        reason: "Sesuai bahaya cipratan bahan kimia / cairan B3 / solvent / glikol ke mata di RA",
+        score: () =>
+          scoreRp3kKeywords(["mata perih", "iritasi mata", "cipratan bahan kimia", "cipratan cat", "eyewash", "chemical goggles"])
+      },
+      {
+        id: "rp3k_4",
+        reason: "Sesuai bahaya kontak kulit dengan bahan kimia / B3 / glikol / korosif di RA",
+        score: () =>
+          scoreRp3kKeywords(["iritasi kulit", "bahan kimia", "cairan kimia", "korosif", "glikol", "glycol", "teg", "solvent", "thinner", "ldkb", "msds"])
+      },
+      {
+        id: "rp3k_5",
+        reason: "Sesuai bahaya sengatan serangga (tawon/lebah) di area kerja pada RA",
+        score: () =>
+          scoreRp3kKeywords(["serangga", "tawon", "lebah", "tersengat serangga", "sengatan serangga"])
+      },
+      {
+        id: "rp3k_6",
+        reason: "Sesuai bahaya benda tajam / perkakas / gerinda yang berisiko menimbulkan luka sobek di RA",
+        score: () =>
+          scoreRp3kKeywords(["luka sobek", "luka sayat", "luka terbuka", "tersayat", "tergores", "benda tajam", "sisi tajam", "mata gerinda", "terjepit"])
+      },
+      {
+        id: "rp3k_7",
+        reason: "Sesuai bahaya jatuh dari ketinggian, tertimpa beban angkat (lifting), atau patah tulang di RA",
+        score: () =>
+          scoreRp3kKeywords(["patah tulang", "fraktur", "jatuh dari ketinggian", "tertimpa beban", "tertiban", "crane", "lifting"])
+      },
+      {
+        id: "rp3k_8",
+        reason: "Sesuai bahaya luka terbuka / pendarahan akibat alat potong atau terjepit di RA",
+        score: () =>
+          scoreRp3kKeywords(["pendarahan", "berdarah", "luka robek", "luka potong", "alat potong"])
+      },
+      {
+        id: "rp3k_9",
+        reason: "Sesuai bahaya pekerjaan panas (Hot Work), pengelasan, percikan api, atau luka bakar di RA",
+        score: () =>
+          scoreRp3kKeywords(["luka bakar", "melepuh", "terbakar", "percikan api", "bunga api", "las", "welding", "gerinda", "permukaan panas", "kebakaran", "uap panas", "steam"], "hotwork")
+      },
+      {
+        id: "rp3k_10",
+        reason: "Sesuai bahaya gigitan ular atau binatang berbisa di area semak/lapangan pada RA",
+        score: () =>
+          scoreRp3kKeywords(["ular", "binatang berbisa", "hewan berbisa", "kalajengking", "digigit", "dipatuk"])
+      },
+      {
+        id: "rp3k_11",
+        reason: "Sesuai bahaya cuaca panas terik / suhu lingkungan tinggi / dehidrasi (heat stress) di RA",
+        score: () =>
+          scoreRp3kKeywords(["dehidrasi", "heat stress", "heat stroke", "panas terik", "kelelahan panas", "kepanasan"])
+      },
+      {
+        id: "rp3k_12",
+        reason: "Sesuai bahaya bekerja di atas/dekat perairan atau potensi tenggelam di RA",
+        score: () =>
+          scoreRp3kKeywords(["tenggelam", "jatuh ke laut", "jatuh ke air", "bawah air", "penyelaman", "dermaga"])
+      },
+      {
+        id: "rp3k_13",
+        reason: "Sesuai bahaya semburan fluida/gas atau pipa/bejana bertekanan tinggi di RA",
+        score: () =>
+          scoreRp3kKeywords(["tekanan tinggi", "bertekanan", "sisa tekanan", "semburan", "tersembur", "hydrotest", "flange", "depressur"])
+      },
+      {
+        id: "rp3k_14",
+        reason: "Sesuai bahaya cedera leher akibat jatuh dari ketinggian atau benturan keras di RA",
+        score: () =>
+          scoreRp3kKeywords(["cedera leher", "tulang leher"])
+      },
+      {
+        id: "rp3k_15",
+        reason: "Sesuai bahaya sengatan arus listrik (tersengat listrik) dari kabel/panel/alat listrik di RA",
+        score: () =>
+          scoreRp3kKeywords(["tersengat listrik", "sengatan listrik", "kesetrum", "arus listrik", "tegangan tinggi", "kabel terkelupas", "panel listrik", "arc flash"])
+      },
+      {
+        id: "rp3k_16",
+        reason: "Sesuai bahaya pingsan akibat paparan gas, kekurangan oksigen, atau heat stroke di RA",
+        score: () =>
+          scoreRp3kKeywords(["pingsan", "hilang kesadaran", "tidak sadarkan diri"])
+      },
+      {
+        id: "rp3k_17",
+        reason: "Sesuai bahaya terpeleset, tersandung, atau keseleo/terkilir saat angkat manual di RA",
+        score: () =>
+          scoreRp3kKeywords(["terkilir", "keseleo", "terpeleset", "tersandung", "nyeri pinggang", "cedera otot", "angkat manual", "manual handling"])
+      },
+      {
+        id: "rp3k_18",
+        reason: "Sesuai bahaya kepala terbentur struktur/pipa atau kejatuhan benda dari atas di RA",
+        score: () =>
+          scoreRp3kKeywords(["cedera kepala", "kepala terbentur", "kejatuhan benda", "benda jatuh", "drop object"])
+      },
+      {
+        id: "rp3k_19",
+        reason: "Sesuai bahaya tergantung pada Full Body Harness (trauma suspense) saat bekerja di ketinggian di RA",
+        score: () =>
+          scoreRp3kKeywords(["trauma suspense", "body harness", "fall arrest", "bekerja di ketinggian", "scaffolding", "perancah"])
+      },
+      {
+        id: "rp3k_20",
+        reason: "Sesuai bahaya cedera tulang belakang akibat jatuh dari ketinggian atau tertimpa beban di RA",
+        score: () =>
+          scoreRp3kKeywords(["tulang belakang", "cedera punggung", "longsor galian"])
+      },
+      {
+        id: "rp3k_21",
+        reason: "Sesuai bahaya paparan suhu sangat rendah (cryogenic / auto-refrigeration) di RA",
+        score: () =>
+          scoreRp3kKeywords(["suhu sangat rendah", "cryogenic", "auto-refrigeration", "frostbite"])
+      }
+    ];
+
+    const allCats = cats();
+    const scored = [];
+    rules.forEach((r) => {
+      const sc = r.score();
+      if (sc >= 14) {
+        const cObj = allCats.find((c) => c.id === r.id);
+        if (cObj) {
+          scored.push({
+            id: cObj.id,
+            num: cObj.num,
+            title: cObj.title,
+            reason: r.reason,
+            score: sc
+          });
+        }
+      }
+    });
+
+    // Urutkan dari yang paling sesuai dengan bahaya RA dan batasi maksimal 4 kategori keadaan darurat terbaik
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 4);
+  }
+
+  function applySingleRP3KSuggestion(sug) {
+    ensureState();
+    const st = state[sug.id];
+    if (!st) return;
+    st.checked = true;
+    st.items = st.items.map(() => true);
+    if (sug.id === "rp3k_2" && !apdNote.trim()) {
+      apdNote = "SCBA (Self-Contained Breathing Apparatus) / Masker Respirator Cartridge sesuai LDKB";
+    }
+  }
+
+  function renderRP3KSmartSuggestions(suggestionsList) {
+    const box = $("rp3kSmartSuggestionBox");
+    if (!box) return;
+
+    const suggestions = suggestionsList || computeSmartRP3KSuggestions();
+    if (!suggestions || suggestions.length === 0) {
+      box.innerHTML = "";
+      return;
+    }
+
+    const unappliedCount = suggestions.filter((s) => {
+      const st = state[s.id];
+      return !st || (!st.checked && !st.items.some(Boolean));
+    }).length;
+
+    const chipsHTML = suggestions
+      .map((s) => {
+        const st = state[s.id];
+        const isApplied = Boolean(st && (st.checked || st.items.some(Boolean)));
+        return `
+          <button
+            type="button"
+            class="btn-suggestion-chip ${isApplied ? "chip-applied" : ""}"
+            data-rp3k-sug="${s.id}"
+            title="${esc(s.reason)}"
+          >
+            <span class="chip-check-dot">${isApplied ? "✓" : s.num}</span>
+            <span>#${s.num} ${esc(s.title)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    box.innerHTML = `
+      <div class="smart-suggestion-panel">
+        <div class="smart-suggestion-top">
+          <div class="smart-suggestion-title-group">
+            <div class="smart-suggestion-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M12 8v8M8 12h8"></path>
+              </svg>
+            </div>
+            <div class="smart-suggestion-text">
+              <h4>Rekomendasi RP3K Paling Sesuai dengan Bahaya RA (${suggestions.length} Keadaan Darurat)</h4>
+              <p>
+                Disaring langsung dari bahaya &amp; dampak utama pada RA Anda agar selaras. Klik kategori di bawah atau tombol <strong>Terapkan Semua</strong>:
+              </p>
+            </div>
+          </div>
+          <button type="button" class="btn-apply-all-suggestions" id="btnApplyAllRP3KSuggestions">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>${unappliedCount > 0 ? `Terapkan Semua (${suggestions.length} Kategori)` : "Semua Saran Telah Tercentang"}</span>
+          </button>
+        </div>
+        <div class="smart-suggestion-chips">
+          ${chipsHTML}
+        </div>
+      </div>
+    `;
+
+    const btnAll = box.querySelector("#btnApplyAllRP3KSuggestions");
+    if (btnAll) {
+      btnAll.addEventListener("click", () => {
+        suggestions.forEach((s) => applySingleRP3KSuggestion(s));
+        render();
+        toast(`${suggestions.length} kategori keadaan darurat RP3K yang selaras dengan bahaya RA berhasil diterapkan!`);
+      });
+    }
+
+    box.querySelectorAll(".btn-suggestion-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const sId = chip.getAttribute("data-rp3k-sug");
+        const found = suggestions.find((x) => x.id === sId);
+        if (!found) return;
+        applySingleRP3KSuggestion(found);
+        render();
+        toast(`Kategori RP3K #${found.num} "${found.title}" (${found.reason}) berhasil diterapkan.`);
+      });
+    });
   }
 
   function updateCounter() {
@@ -13995,6 +15755,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function render() {
     ensureState();
+    const suggestions = computeSmartRP3KSuggestions();
+    const suggestedMap = {};
+    suggestions.forEach((s) => {
+      suggestedMap[s.id] = s;
+    });
+
+    renderRP3KSmartSuggestions(suggestions);
+
     const grid = $("rp3kCategoriesGrid");
     if (!grid) return;
     grid.innerHTML = "";
@@ -14021,9 +15789,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const cnt = st.items.filter(Boolean).length;
       const active = isActive(c);
       const allChecked = cnt === c.items.length;
+      const sugInfo = suggestedMap[c.id] || null;
 
       const card = document.createElement("div");
-      card.className = "tha-category-card" + (active ? " active-tha-cat" : "");
+      card.className =
+        "tha-category-card" +
+        (active ? " active-tha-cat" : "") +
+        (sugInfo ? " recommended-cat" : "");
 
       const itemsHtml = c.items
         .map(
@@ -14050,6 +15822,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <input type="checkbox" class="tha-cat-checkbox" ${active ? "checked" : ""} />
             <span class="rp3k-num-badge">${c.num}</span>
             <span class="tha-cat-title">${esc(c.title)}</span>
+            ${sugInfo ? `<span class="tha-rec-badge" title="${esc(sugInfo.reason)}">★ Sesuai Bahaya RA</span>` : ""}
           </div>
           <span class="tha-cat-count-pill">${cnt}/${c.items.length}</span>
         </div>
@@ -14189,6 +15962,32 @@ document.addEventListener("DOMContentLoaded", () => {
     return (map.RP3K_PTW_NO || map.RP3K_JSA_NO || "PHE_WMO").replace(/[^a-zA-Z0-9_-]/g, "_");
   }
 
+  function onPageOpened() {
+    // Saat pengguna membuka menu RP3K, otomatis sinkronkan field yang belum terisi dari RA
+    const ctx = getRAContext();
+    if (ctx && ctx.hasRAData) {
+      const siteInp = $("rp3kSite");
+      const descInp = $("rp3kJobDesc");
+      const jsaInp = $("rp3kJsaNo");
+      const ptwInp = $("rp3kPtwNo");
+      if (siteInp && !siteInp.value.trim() && ctx.combinedFacilitySite) {
+        siteInp.value = ctx.combinedFacilitySite;
+      }
+      if (descInp && !descInp.value.trim() && ctx.jobDescription) {
+        descInp.value = ctx.jobDescription;
+      }
+      if (jsaInp && !jsaInp.value.trim() && ctx.raNo) {
+        jsaInp.value = ctx.raNo;
+      }
+      if (ptwInp && !ptwInp.value.trim() && ctx.rp3kNo) {
+        ptwInp.value = ctx.rp3kNo;
+      }
+      const syncBadge = $("rp3kAutoSyncBadge");
+      if (syncBadge) syncBadge.style.display = "inline-flex";
+    }
+    render();
+  }
+
   function init() {
     if (!$("page-rp3k")) return;
     ensureState();
@@ -14198,6 +15997,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if ($("rp3kAaDate") && !$("rp3kAaDate").value) $("rp3kAaDate").value = today;
 
     render();
+
+    const btnSync = $("btnSyncRp3kFromRa");
+    if (btnSync) {
+      btnSync.addEventListener("click", () => {
+        syncFromRA(true);
+      });
+    }
+
+    const descInp = $("rp3kJobDesc");
+    if (descInp) {
+      descInp.addEventListener("input", () => {
+        renderRP3KSmartSuggestions();
+      });
+    }
 
     const s = $("rp3kSearchInput");
     if (s) s.addEventListener("input", () => { searchQuery = s.value; render(); });
@@ -14255,9 +16068,35 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     }
+
+    const btnSubmitPtwc = $("btnSubmitRaAndRp3kToPtwc");
+    if (btnSubmitPtwc) {
+      btnSubmitPtwc.addEventListener("click", () => {
+        if (!validateBeforeDownload()) return;
+        const payload = {
+          ptwNo: val("rp3kPtwNo"),
+          jsaNo: val("rp3kJsaNo"),
+          site: val("rp3kSite"),
+          jobDesc: val("rp3kJobDesc"),
+          paName: val("rp3kPaName"),
+          aaName: val("rp3kAaName"),
+          catatan: val("rp3kCatatan"),
+          state: JSON.parse(JSON.stringify(state))
+        };
+        if (window.PrakarsaApp && typeof window.PrakarsaApp.submitRAWithRP3KToPTWC === "function") {
+          window.PrakarsaApp.submitRAWithRP3KToPTWC(payload);
+        }
+      });
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);
+
+  return {
+    syncFromRA: syncFromRA,
+    onPageOpened: onPageOpened,
+    applyAssignedNumbers: applyAssignedNumbers
+  };
 })();
 
 </script>
