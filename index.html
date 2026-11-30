@@ -1555,73 +1555,218 @@ button, input, textarea, select {
   margin-bottom: 8px;
 }
 
-/* 1. GRID 2x2 TIPE PEKERJAAN */
+/* 1. GRID 2x2 TIPE PEKERJAAN (GRADASI, SHINY SHEEN & GLOW) */
 .work-type-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: 14px;
 }
 
 .work-type-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 9px;
+  gap: 13px;
+  padding: 15px 20px;
+  border-radius: 13px;
   cursor: pointer;
-  border: 2px solid transparent;
-  transition: all 0.18s ease;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
+  isolation: isolate;
 }
 
+/* Efek Shiny / Diagonal Light Sheen seperti Banner Beranda */
+.work-type-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: 14%;
+  width: 95px;
+  height: 240%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  transform: rotate(24deg);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), right 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-type-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -4%;
+  width: 75px;
+  height: 240%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  transform: rotate(24deg);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-type-card:hover::before {
+  right: 18%;
+  transform: rotate(24deg) scaleX(1.08);
+}
+
+/* 1. Permit Biru — General / Umum */
 .work-type-card.cat-general {
-  background-color: var(--cat-general-blue);
+  background: linear-gradient(120deg, #062F6F 0%, #0A58CA 44%, #1D9BF0 100%);
   color: #FFFFFF;
+  box-shadow:
+    0 8px 22px -5px rgba(10, 132, 255, 0.42),
+    0 2px 6px rgba(6, 47, 111, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
+.work-type-card.cat-general:hover {
+  box-shadow:
+    0 12px 28px -4px rgba(10, 132, 255, 0.56),
+    0 4px 10px rgba(6, 47, 111, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.work-type-card.cat-general.selected {
+  border-color: #BAE6FD;
+  box-shadow:
+    0 0 0 3.5px rgba(14, 165, 233, 0.35),
+    0 12px 30px -4px rgba(10, 132, 255, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* 2. Permit Merah — Hot Work / Pekerjaan Panas */
 .work-type-card.cat-hotwork {
-  background-color: var(--cat-hotwork-red);
+  background: linear-gradient(120deg, #6E0B14 0%, #B9131E 44%, #F22933 100%);
   color: #FFFFFF;
+  box-shadow:
+    0 8px 22px -5px rgba(227, 30, 36, 0.42),
+    0 2px 6px rgba(110, 11, 20, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
+.work-type-card.cat-hotwork:hover {
+  box-shadow:
+    0 12px 28px -4px rgba(227, 30, 36, 0.56),
+    0 4px 10px rgba(110, 11, 20, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.work-type-card.cat-hotwork.selected {
+  border-color: #FECDD3;
+  box-shadow:
+    0 0 0 3.5px rgba(239, 68, 68, 0.36),
+    0 12px 30px -4px rgba(227, 30, 36, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* 3. Permit Kuning — Critical Work / Pekerjaan Kritis */
 .work-type-card.cat-critical {
-  background-color: var(--cat-critical-yellow);
-  color: var(--text-navy);
+  background: linear-gradient(120deg, #E58E00 0%, #FACC15 48%, #FFF066 100%);
+  color: #0F264A;
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 8px 22px -5px rgba(245, 158, 11, 0.4),
+    0 2px 6px rgba(180, 83, 9, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
+.work-type-card.cat-critical::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
+
+.work-type-card.cat-critical::after {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+.work-type-card.cat-critical:hover {
+  box-shadow:
+    0 12px 28px -4px rgba(245, 158, 11, 0.55),
+    0 4px 10px rgba(180, 83, 9, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.work-type-card.cat-critical.selected {
+  border-color: #0F264A;
+  box-shadow:
+    0 0 0 3.5px rgba(245, 158, 11, 0.42),
+    0 12px 30px -4px rgba(234, 179, 8, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 4. Permit Hitam — Breaking Containment / Pembukaan Isolasi */
 .work-type-card.cat-breaking {
-  background-color: var(--cat-breaking-black);
+  background: linear-gradient(120deg, #090D16 0%, #1A2232 48%, #334155 100%);
   color: #FFFFFF;
+  box-shadow:
+    0 8px 22px -5px rgba(15, 23, 42, 0.46),
+    0 2px 6px rgba(9, 13, 22, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.work-type-card.cat-breaking:hover {
+  box-shadow:
+    0 12px 28px -4px rgba(15, 23, 42, 0.6),
+    0 4px 10px rgba(9, 13, 22, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.work-type-card.cat-breaking.selected {
+  border-color: #94A3B8;
+  box-shadow:
+    0 0 0 3.5px rgba(51, 65, 85, 0.4),
+    0 12px 30px -4px rgba(15, 23, 42, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 .work-type-card:hover {
-  filter: brightness(1.04);
-  transform: translateY(-1px);
-}
-
-.work-type-card.selected {
-  box-shadow: 0 0 0 3px rgba(15, 38, 74, 0.22);
+  filter: brightness(1.05);
+  transform: translateY(-2px);
 }
 
 .radio-indicator {
-  width: 20px;
-  height: 20px;
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.75);
+  border: 2px solid rgba(255, 255, 255, 0.82);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
 }
 
 .work-type-card.cat-critical .radio-indicator {
-  border-color: rgba(15, 38, 74, 0.55);
+  border-color: rgba(15, 38, 74, 0.65);
+  background: rgba(255, 255, 255, 0.45);
 }
 
 .work-type-card.selected .radio-indicator {
   background-color: #FFFFFF;
   border-color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
 .work-type-card.cat-critical.selected .radio-indicator {
@@ -1634,7 +1779,7 @@ button, input, textarea, select {
   height: 12px;
   opacity: 0;
   transform: scale(0.6);
-  transition: all 0.15s ease;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .work-type-card.selected .radio-check-svg {
@@ -1643,8 +1788,16 @@ button, input, textarea, select {
 }
 
 .work-type-label {
+  position: relative;
+  z-index: 1;
   font-size: 15px;
   font-weight: 800;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.work-type-card.cat-critical .work-type-label {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .k3-edu-banner {
