@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -4496,6 +4496,34 @@ button, input, textarea, select {
   .rp3k-root .tha-categories-grid { grid-template-columns: 1fr; }
 }
 
+/* Referensi THA/APD & Penguncian Reviewer */
+.reference-modal-backdrop {
+  position: fixed; inset: 0; z-index: 100000;
+  display: none; align-items: center; justify-content: center;
+  padding: 24px; background: rgba(15, 23, 42, .62); backdrop-filter: blur(5px);
+}
+.reference-modal-backdrop.visible { display: flex; }
+.reference-modal {
+  width: min(980px, 96vw); max-height: 88vh; overflow: auto;
+  background: #fff; border-radius: 10px; border-top: 5px solid #E31E24;
+  box-shadow: 0 24px 70px rgba(15,23,42,.35);
+}
+.reference-modal-header { position: sticky; top: 0; z-index: 2; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; background:#fff; border-bottom:1px solid #E2E8F0; }
+.reference-modal-header h3 { color:#0F264A; font-size:17px; }
+.reference-modal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:16px; }
+.reference-modal-card { border:1px solid #CBD5E1; border-left:4px solid #E31E24; border-radius:7px; padding:12px; background:#F8FAFC; }
+.reference-modal-card h4 { color:#0F264A; font-size:13px; margin-bottom:7px; }
+.reference-modal-card ul { padding-left:16px; color:#334155; font-size:12px; line-height:1.55; }
+.reference-icon-btn, .reviewer-unlock-btn { border:1px solid #CBD5E1; background:#fff; color:#0F264A; border-radius:7px; height:34px; padding:0 9px; display:inline-flex; align-items:center; gap:6px; font-weight:800; cursor:pointer; }
+.reference-icon-btn { font-size:12px; }
+.reviewer-unlock-btn { height:auto; min-height:32px; margin-top:7px; font-size:11.5px; }
+.reviewer-row.reviewers-locked { opacity:.72; }
+.reviewer-row.reviewers-locked input, .reviewer-row.reviewers-locked .signature-upload-box { pointer-events:none; }
+.reviewer-row.reviewers-required { box-shadow:0 0 0 2px #22C55E inset; border-radius:8px; }
+.reviewer-row.reviewers-unlocked { box-shadow:0 0 0 2px #F97316 inset; border-radius:8px; }
+@media (max-width: 900px) { .reference-modal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 580px) { .reference-modal-grid { grid-template-columns:1fr; } }
+
 </style>
 </head>
 <body>
@@ -6473,33 +6501,45 @@ window.PRAKARSA_DATA = {
     {
       code: "EL",
       label: "1. Eliminasi (EL)",
-      description: "Menghilangkan sumber bahaya atau aktivitas berbahaya secara langsung dari proses kerja.",
-      placeholder: "Contoh: Menghilangkan kebutuhan bekerja di ketinggian dengan menurunkan komponen ke lantai kerja (EL)"
+      description: "Menghilangkan sumber bahaya, bahannya, atau pekerjaan berbahaya itu sendiri; misalnya menurunkan komponen sehingga tidak ada lagi bekerja di ketinggian.",
+      placeholder: "Contoh: Menghilangkan kebutuhan kerja di ketinggian dengan menurunkan komponen ke lantai kerja (EL)"
     },
     {
       code: "SB",
       label: "2. Substitusi (SB)",
-      description: "Mengganti bahan, peralatan, atau metode kerja dengan alternatif yang memiliki bahaya lebih rendah.",
-      placeholder: "Contoh: Mengganti cairan pembersih mudah terbakar dengan cairan berbasis air / water-based (SB)"
+      description: "Mengganti bahan, alat, atau metode yang berbahaya dengan pilihan yang lebih baru, aman, dan sehat; misalnya mengganti pelarut mudah terbakar dengan berbasis air.",
+      placeholder: "Contoh: Mengganti cairan pembersih mudah terbakar dengan cairan water-based yang lebih aman (SB)"
     },
     {
       code: "EC",
       label: "3. Rekayasa Teknis / Engineering (EC)",
-      description: "Menggunakan rekayasa teknologi dan peralatan untuk membantu pekerjaan atau membatasi bahaya.",
-      placeholder: "Contoh: Menggunakan hand pallet / alat bantu angkat mekanis untuk memindahkan beban berat (EC)"
+      description: "Mengendalikan bahaya melalui instalasi, modifikasi, pelindung mesin, ventilasi, pengadaan alat mekanis, atau perubahan sistem peralatan.",
+      placeholder: "Contoh: Memasang welding screen, cable ramp, guard mesin, atau alat bantu angkat mekanis (EC)"
     },
     {
       code: "AD",
       label: "4. Administratif (AD)",
-      description: "Pengendalian melalui prosedur kerja aman (SOP/SIKA), rotasi pekerja, pelatihan, rambu K3, atau pengawasan.",
-      placeholder: "Contoh: Melakukan toolbox meeting, memasang barikade keselamatan, dan membatasi durasi angkat (AD)"
+      description: "Mengatur tata kerja melalui SOP/JSA/SIKA, izin kerja, toolbox meeting, pelatihan, rotasi, rambu, pembatasan akses, dan pengawasan.",
+      placeholder: "Contoh: Melaksanakan toolbox meeting, JSA, pengukuran gas, rotasi pekerja, dan pengawasan aktif (AD)"
     },
     {
       code: "APD",
       label: "5. Alat Pelindung Diri (APD) Khusus",
-      description: "Penggunaan Alat Pelindung Diri spesifik untuk mengurangi tingkat keparahan dampak pada pekerja.",
-      placeholder: "Contoh: Menggunakan safety gloves anti-slip, safety shoes steel toe, dan back support belt (APD)"
+      description: "Pelindung terakhir yang harus menyebutkan jenis dan tipe spesifik, sertifikasi/sifat fungsi, serta cara penggunaannya.",
+      placeholder: "Contoh: Safety glasses tipe impact resistance, face shield bening, leather welding gloves, dan safety shoes composite toe (APD)"
     }
+  ],
+  ppeGuide: [
+    { name: "Safety Helmet / Helm SNI", function: "Melindungi kepala dari benda jatuh dan benturan; pilih chin strap untuk pekerjaan di ketinggian atau area berangin." },
+    { name: "Safety Glasses / Impact Goggles", function: "Melindungi mata dari partikel dan percikan; goggles memberi pelindungan lebih rapat dari debu atau bahan kimia." },
+    { name: "Face Shield", function: "Melindungi wajah dan mata dari percikan, kuah proses, panas, atau radiasi sesuai tipe kaca/screen yang dipakai." },
+    { name: "Welding Helmet / Filter Shade", function: "Melindungi mata dan wajah dari sinar, percikan, dan panas pengelasan; pilih shade sesuai proses pengelasan." },
+    { name: "Safety Gloves", function: "Pilih cut-resistant untuk benda tajam, impact gloves untuk benturan/titik jepit, chemical-resistant untuk bahan kimia, atau leather welding gloves untuk panas." },
+    { name: "Safety Shoes", function: "Steel/composite toe untuk benturan, sol anti-slip untuk lantai licin, dan tipe chemical-resistant untuk paparan cairan kimia." },
+    { name: "Ear Plug / Ear Muff", function: "Ear plug untuk kebisingan sedang dan ear muff untuk kebisingan tinggi; pilih berdasarkan hasil pengukuran dan noise reduction rating." },
+    { name: "Respirator / SCBA", function: "Disposable/half-mask sesuai partikel atau gas sesuai cartridge MSDS; SCBA dipakai untuk kondisi oksigen rendah atau paparan gas akut." },
+    { name: "Chemical Suit / FRC", function: "Chemical suit untuk paparan cairan kimia/B3, sedangkan FRC untuk perlindungan dari panas api dan percikan kerja panas." },
+    { name: "Full Body Harness", function: "Fall arrest saat bekerja di ketinggian dengan anchor dan lanyard sesuai sertifikasi; bukan pengganti pengendalian administratif atau engineering." }
   ],
 
   // 8. Fungsi Penentu Warna & Kategori Tingkat Risiko Berdasarkan Skor (Probability × Severity)
@@ -10941,6 +10981,143 @@ window.PrakarsaApp = (function () {
   }
 
   // =========================================================
+  // REFERENSI VISUAL THA/APD & OTOMASI REVIEWER BERDASARKAN RISIKO SISA
+  // =========================================================
+  function classifyControlType(text) {
+    const value = (text || "").toLowerCase();
+    if (/safety (helmet|glasses|goggles|shoes)|helm|helmets|safety glasses|goggles|face shield|earmuff|ear plug|sarung tangan|respirator|scba|body harness|f rc|full body harness|apd|apron/.test(value)) return "APD";
+    if (/sop|jsa|sika|toolbox|tbm|tbt|izin kerja|rotasi|rambu|pelatihan|induksi|pengawasan|buddy system|pemeriksaan berkala|pembatasan akses/.test(value)) return "AD";
+    if (/pasang|memasang|instalasi|modifikasi|pengadaan|guard|barrier|ventilasi|pelindung|tirai|ramp|hand pallet|troli|eyewash|drip pan|cable hanger|gagang perpanjangan/.test(value)) return "EC";
+    if (/ganti|mengganti|substitusi|penggantian|berbasis air|water-based|lebih aman|alternative|alternatif/.test(value)) return "SB";
+    if (/hilangkan|menghilangkan|tiadakan|menghapus|hapus kebutuhan|tidak melakukan|eliminasi|singkirkan|singkirkan/.test(value)) return "EL";
+    return "";
+  }
+
+  function ensureReferenceModal() {
+    let backdrop = document.getElementById("referenceModalBackdrop");
+    if (backdrop) return backdrop;
+    backdrop = document.createElement("div");
+    backdrop.id = "referenceModalBackdrop";
+    backdrop.className = "reference-modal-backdrop";
+    backdrop.innerHTML = `
+      <div class="reference-modal" role="dialog" aria-modal="true">
+        <div class="reference-modal-header">
+          <h3 id="referenceModalTitle">Referensi</h3>
+          <button type="button" class="btn-close-drawer" id="btnCloseReferenceModal">Tutup</button>
+        </div>
+        <div class="reference-modal-grid" id="referenceModalGrid"></div>
+      </div>`;
+    document.body.appendChild(backdrop);
+    document.getElementById("btnCloseReferenceModal").addEventListener("click", () => backdrop.classList.remove("visible"));
+    backdrop.addEventListener("click", (event) => {
+      if (event.target === backdrop) backdrop.classList.remove("visible");
+    });
+    return backdrop;
+  }
+
+  function openTHAReferenceModal() {
+    const backdrop = ensureReferenceModal();
+    document.getElementById("referenceModalTitle").textContent = "Referensi 28 Kategori Task Hazard Assessment (THA)";
+    const grid = document.getElementById("referenceModalGrid");
+    grid.innerHTML = (window.PRAKARSA_DATA.thaCategories || []).map((cat, idx) => `
+      <article class="reference-modal-card">
+        <h4>${idx + 1}. ${cat.title}</h4>
+        <ul>${cat.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+      </article>`).join("");
+    backdrop.classList.add("visible");
+  }
+
+  function openPPEReferenceModal() {
+    const backdrop = ensureReferenceModal();
+    document.getElementById("referenceModalTitle").textContent = "Panduan Jenis APD dan Fungsinya";
+    const grid = document.getElementById("referenceModalGrid");
+    grid.innerHTML = (window.PRAKARSA_DATA.ppeGuide || []).map((item) => `
+      <article class="reference-modal-card">
+        <h4>${item.name}</h4>
+        <p style="font-size:12px;color:#475569;line-height:1.55;">${item.function}</p>
+      </article>`).join("");
+    backdrop.classList.add("visible");
+  }
+
+  function getHighestResidualRisk() {
+    let highestScore = 0;
+    (hazardSteps || []).forEach((step) => {
+      const score = Number(step.residualSeverity || 0) * Number(step.residualProbability || 0);
+      if (score > highestScore) highestScore = score;
+    });
+    return highestScore;
+  }
+
+  function getReviewerRoleForScore(score) {
+    if (!score) return "";
+    if (score <= 4) return "Site Controller";
+    if (score <= 9) return "Manager Line";
+    if (score <= 14) return "Field Manager";
+    return "General Manager";
+  }
+
+  function updateReviewerLocks() {
+    const wrapper = document.getElementById("reviewerRowsWrapper");
+    if (!wrapper) return;
+    const score = getHighestResidualRisk();
+    const requiredRole = getReviewerRoleForScore(score);
+
+    let unlockBar = document.getElementById("reviewerUrgentUnlockBar");
+    if (!unlockBar) {
+      unlockBar = document.createElement("div");
+      unlockBar.id = "reviewerUrgentUnlockBar";
+      unlockBar.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;";
+      wrapper.before(unlockBar);
+    }
+    unlockBar.innerHTML = requiredRole
+      ? `<span><strong>Reviewer sesuai risiko tertinggi:</strong> ${requiredRole}${score ? ` (skor sisa ${score})` : ""}</span><button type="button" class="reviewer-unlock-btn" id="btnUnlockAllReviewers">Buka kunci darurat</button>`
+      : `<span>Hitung risiko sisa terlebih dahulu untuk menentukan reviewer.</span>`;
+
+    const unlockBtn = unlockBar.querySelector("#btnUnlockAllReviewers");
+    if (unlockBtn) {
+      unlockBtn.addEventListener("click", () => {
+        wrapper.dataset.unlocked = "true";
+        updateReviewerLocks();
+        showToast("Pengisian semua RA Reviewer dibuka untuk kebutuhan darurat.");
+      });
+    }
+
+    const unlocked = wrapper.dataset.unlocked === "true";
+    unlockBar.querySelector("span").innerHTML = requiredRole
+      ? `<strong>Reviewer sesuai risiko tertinggi:</strong> ${requiredRole}${score ? ` (skor sisa ${score})` : ""}${unlocked ? ` — <span style="color:#C2410C">mode darurat aktif</span>` : ""}`
+      : `<span>Hitung risiko sisa terlebih dahulu untuk menentukan reviewer.</span>`;
+
+    wrapper.querySelectorAll(".reviewer-row").forEach((row) => {
+      const inp = row.querySelector('input[name="reviewerName[]"]');
+      const role = inp ? inp.getAttribute("data-role") : "";
+      const file = row.querySelector(".signature-upload-box, .file-signature-box");
+      const allowed = unlocked || role === requiredRole;
+      row.classList.toggle("reviewers-locked", !allowed);
+      row.classList.toggle("reviewers-required", !unlocked && role === requiredRole);
+      row.classList.toggle("reviewers-unlocked", unlocked);
+      if (inp) inp.disabled = !allowed;
+      if (file) {
+        if (allowed) file.classList.remove("reviewer-upload-disabled");
+        else file.classList.add("reviewer-upload-disabled");
+      }
+    });
+  }
+
+  function applySmartTHASync() {
+    ensureTHAStateInitialized();
+    if (typeof computeSmartTHASuggestions !== "function") return;
+    const suggestions = computeSmartTHASuggestions();
+    suggestions.forEach((sug) => {
+      const st = thaState[sug.id];
+      if (!st) return;
+      st.checked = true;
+      sug.defaultItems.forEach((idx) => {
+        if (idx >= 0 && idx < st.items.length) st.items[idx] = true;
+      });
+    });
+  }
+
+  // =========================================================
   // SMART K3 CONTEXTUAL GUIDE (TER-LINK TAHAP 1 & TAHAP 2: KONTEKS -> BAHAYA LENGKAP -> DAMPAK UTAMA)
   // =========================================================
   function updateSmartK3Guide(card, stepData) {
@@ -11150,7 +11327,10 @@ window.PrakarsaApp = (function () {
           hazardInput.value = chosenPair.hazard;
           const wrap = hazardInput.closest(".input-with-icon");
           if (wrap) wrap.classList.remove("field-invalid-error");
+          applySmartTHASync();
+          if (typeof renderTHACategories === "function") renderTHACategories();
           updateSmartK3Guide(card, stepData);
+          showToast("Potensi bahaya dipilih dan rekomendasi THA telah disinkronkan otomatis.");
         });
       });
     } else {
@@ -11742,7 +11922,7 @@ window.PrakarsaApp = (function () {
         <div class="form-subsection">
           <div class="col-header-with-note">
             <h3 class="section-heading">Bahaya (Kolom 3) <span class="required-badge">* Wajib diisi</span></h3>
-            <span data-col-note-btn="step_${stepIdx}_col3"></span>
+            <div style="display:flex;align-items:center;gap:7px;"><button type="button" class="reference-icon-btn btn-open-tha-reference" title="Buka referensi semua kategori THA"><span>▦</span> Referensi THA</button><span data-col-note-btn="step_${stepIdx}_col3"></span></div>
           </div>
           <p class="subsection-hint">
             Sebutkan potensi bahaya yang paling mungkin terjadi (pastikan sudah memahami situasi dan kondisi asli area kerja).
@@ -11878,7 +12058,7 @@ window.PrakarsaApp = (function () {
         <div class="form-subsection">
           <div class="col-header-with-note">
             <h3 class="section-heading">Tindakan Pengendalian (Kolom 6) <span class="required-badge">* Wajib diisi</span></h3>
-            <span data-col-note-btn="step_${stepIdx}_col6"></span>
+            <div style="display:flex;align-items:center;gap:7px;"><button type="button" class="reference-icon-btn btn-open-ppe-reference" title="Lihat jenis APD dan fungsinya"><span>♙</span> Panduan APD</button><span data-col-note-btn="step_${stepIdx}_col6"></span></div>
           </div>
           <p class="subsection-hint">
             Pilih satu atau beberapa tindakan pengendalian yang paling realistis untuk diterapkan (Eliminasi, Substitusi, Rekayasa Teknis / Engineering, Administratif, atau APD Khusus).
@@ -11998,13 +12178,22 @@ window.PrakarsaApp = (function () {
       const hazardInput = card.querySelector(".step-hazard-input");
       const impactInput = card.querySelector(".step-impact-input");
 
+      const thaRefBtn = card.querySelector(".btn-open-tha-reference");
+      if (thaRefBtn) thaRefBtn.addEventListener("click", openTHAReferenceModal);
+      const ppeRefBtn = card.querySelector(".btn-open-ppe-reference");
+      if (ppeRefBtn) ppeRefBtn.addEventListener("click", openPPEReferenceModal);
+
       descInput.addEventListener("input", () => {
         stepData.stepDescription = descInput.value;
         updateSmartK3Guide(card, stepData);
+        applySmartTHASync();
+        if (typeof renderTHACategories === "function") renderTHACategories();
       });
       hazardInput.addEventListener("input", () => {
         stepData.hazard = hazardInput.value;
         updateSmartK3Guide(card, stepData);
+        applySmartTHASync();
+        if (typeof renderTHACategories === "function") renderTHACategories();
       });
       hazardInput.addEventListener("focus", () => {
         updateSmartK3Guide(card, stepData);
@@ -12059,6 +12248,12 @@ window.PrakarsaApp = (function () {
         inp.addEventListener("input", () => {
           const cIdx = Number(inp.getAttribute("data-ctrl-idx"));
           stepData.controls[cIdx].text = inp.value;
+          const classified = classifyControlType(inp.value);
+          if (classified) {
+            stepData.controls[cIdx].type = classified;
+            const sel = card.querySelector(`.ctrl-type-select[data-ctrl-idx="${cIdx}"]`);
+            if (sel) sel.value = classified;
+          }
           updateSmartK3Guide(card, stepData);
         });
       });
@@ -12092,6 +12287,7 @@ window.PrakarsaApp = (function () {
 
       container.appendChild(card);
     });
+    updateReviewerLocks();
     renderAllColumnNoteWidgets();
   }
 
@@ -13006,12 +13202,22 @@ window.PrakarsaApp = (function () {
     // 8. RA Reviewer (Risk Reviewer)
     const reviewerInputs = document.querySelectorAll('input[name="reviewerName[]"]');
     const reviewerWrapper = document.getElementById("reviewerRowsWrapper");
-    const hasReviewer = Array.from(reviewerInputs).some((inp) => inp.value.trim() !== "");
-    if (!hasReviewer) {
+    const highestScore = getHighestResidualRisk();
+    const requiredRole = getReviewerRoleForScore(highestScore);
+    const requiredReviewer = requiredRole
+      ? Array.from(reviewerInputs).find((inp) => inp.getAttribute("data-role") === requiredRole)
+      : null;
+    const reviewerUnlocked = reviewerWrapper && reviewerWrapper.dataset.unlocked === "true";
+    const hasRequiredReviewer = reviewerUnlocked
+      ? Array.from(reviewerInputs).some((inp) => inp.value.trim() !== "")
+      : Boolean(requiredReviewer && requiredReviewer.value.trim());
+    if (!hasRequiredReviewer) {
       if (reviewerWrapper) reviewerWrapper.classList.add("group-invalid-error");
       markStepError(
         2,
-        "RA Reviewer (Risk Reviewer) wajib diisi minimal 1 pejabat sesuai Tingkat Risiko Sisa."
+        requiredRole
+          ? `RA Reviewer wajib diisi pada jabatan ${requiredRole} sesuai risiko sisa tertinggi (skor ${highestScore}).`
+          : "RA Reviewer wajib diisi minimal 1 pejabat sesuai Tingkat Risiko Sisa."
       );
     }
 
@@ -13035,9 +13241,17 @@ window.PrakarsaApp = (function () {
       }
       if (firstErrorStep && currentRAStep !== firstErrorStep) {
         switchRAStep(firstErrorStep);
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
+      setTimeout(() => {
+        const firstInvalid = document.querySelector(".field-invalid-error, .group-invalid-error");
+        if (firstInvalid) {
+          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+          const focusable = firstInvalid.querySelector("input, textarea, select, button") || firstInvalid;
+          if (typeof focusable.focus === "function") focusable.focus({ preventScroll: true });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }, 260);
       showToast(
         "Tidak dapat mencetak/mengunduh! Mohon lengkapi bagian wajib diisi (* Wajib diisi) yang ditandai merah."
       );
